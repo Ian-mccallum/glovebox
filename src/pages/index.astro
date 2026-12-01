@@ -1,56 +1,111 @@
 ---
 import CockpitShell from "../layouts/CockpitShell.astro";
+import "@fontsource/michroma/400.css";
+import "@fontsource/azeret-mono/300.css";
+import "@fontsource/azeret-mono/400.css";
+import "../night-signal.css";
 ---
 <CockpitShell active="Drive" description="Drive is Glovebox's voice cockpit for music and driving directions. Talk to the race engineer in your browser.">
-  <section class="hero drive-hero" aria-labelledby="result-title">
-    <div class="hero-picture" aria-hidden="true">
-      <img src="/assets/drive-coupe.webp" alt="" width="1536" height="1024" fetchpriority="high" />
-    </div>
-    <div class="frame hero-inner">
-      <div class="hero-copy" id="drive-readout">
-        <div class="result-readout" aria-live="polite" aria-atomic="true">
-          <p class="source-label" id="result-source" translate="no">CarPlay cockpit concept</p>
-          <h1 id="result-title">Drive by voice.</h1>
-          <p class="hero-detail" id="result-detail">Ask your race engineer for music or directions, right here in your browser.</p>
-          <p class="hero-meta" id="result-meta"></p>
-        </div>
-        <a class="maps-link" id="maps-link" hidden target="_blank" rel="noopener noreferrer">Open in Google Maps <svg aria-hidden="true"><use href="#gb-external"/></svg></a>
-        <div class="voice-controls">
-          <button class="talk-button" type="button" id="talk-button">
-            <svg aria-hidden="true"><use href="#gb-mic"/></svg><span id="talk-label">Talk to Glovebox</span>
-          </button>
-          <div class="voice-signal" role="status">
-            <span class="wave-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <span id="voice-state">Standby</span>
-          </div>
-        </div>
-        <p id="voice-message" class="voice-message" role="status"></p>
+  <section class="ns" aria-labelledby="result-title">
+    <div class="ns-cluster">
+      <div class="ns-bezel" aria-hidden="true"></div>
+
+      <div class="ns-top">
+        <span class="ns-time" id="ns-clock">--:--</span>
+        <span class="ns-links" aria-label="Connected services">
+          <i data-link="route"><b></b>Google Maps</i>
+          <i data-link="race"><b></b>Camry · ElevenLabs</i>
+          <i data-link="music"><b></b>Spotify</i>
+        </span>
+        <span class="ns-state" role="status"><i></i><span id="voice-state">Standby</span></span>
       </div>
-    </div>
-  </section>
-  <section class="command-section frame" aria-labelledby="command-title">
-    <div class="section-heading"><h2 id="command-title">Try a command</h2></div>
-    <div class="command-grid">
-      <article class="command">
-        <div class="command-kind"><svg aria-hidden="true"><use href="#gb-track"/></svg><span>Spotify</span></div>
-        <h3>“Play Love Story by Taylor Swift.”</h3>
-        <div class="command-foot">
-          <button class="utility-button" type="button" id="spotify-connect"><svg aria-hidden="true"><use href="#gb-connect"/></svg>Connect Spotify</button>
-          <span id="spotify-status" class="origin-note" role="status"></span>
+
+      <article class="ns-side ns-maps" data-panel="route">
+        <div class="ns-kind"><svg aria-hidden="true"><use href="#gb-route"/></svg>Google Maps</div>
+        <svg class="ns-map" viewBox="0 0 240 200" aria-hidden="true">
+          <g class="ns-streets">
+            {Array.from({ length: 9 }, (_, i) => <path d={`M${12 + i * 26} 0 L${6 + i * 27} 200`} />)}
+            {Array.from({ length: 6 }, (_, j) => <path d={`M0 ${16 + j * 33} L240 ${10 + j * 34}`} />)}
+          </g>
+          <path class="ns-route" pathLength="1" d="M34 178 C66 150 84 132 106 112 S152 78 170 58 S198 32 208 22"/>
+          <circle class="ns-dest" cx="208" cy="22" r="4"/>
+          <path class="ns-you" d="M34 172 39 183 34 180 29 183z"/>
+        </svg>
+        <p class="ns-say">“Take me to Memorial Stadium.” <span>Then “What’s next?”</span></p>
+        <div class="ns-foot">
+          <button class="ns-chip" type="button" id="use-location"><svg aria-hidden="true"><use href="#gb-locate"/></svg>Use my location</button>
+          <span id="location-status" class="ns-note" role="status">Your location · SCD if unavailable</span>
         </div>
+        <a class="ns-chip ns-maplink" id="maps-link" hidden target="_blank" rel="noopener noreferrer">Open in Google Maps <svg aria-hidden="true"><use href="#gb-external"/></svg></a>
       </article>
-      <article class="command">
-        <div class="command-kind"><svg aria-hidden="true"><use href="#gb-route"/></svg><span>Google Maps</span></div>
-        <h3>“Take me to Memorial Stadium.”</h3>
-        <p>Ask “What’s next?” to hear the following turn.</p>
-        <div class="command-foot">
-          <button class="utility-button" type="button" id="use-location"><svg aria-hidden="true"><use href="#gb-locate"/></svg>Use my location</button>
-          <span id="location-status" class="origin-note" role="status">Start from your location · SCD if unavailable</span>
+
+      <div class="ns-voice" id="drive-readout">
+        <canvas class="ns-car" data-car aria-hidden="true"></canvas>
+        <div class="result-readout" aria-live="polite" aria-atomic="true">
+          <p class="ns-source" id="result-source" translate="no">Race engineer</p>
+          <h1 id="result-title">Ask for a song or a destination.</h1>
+          <p class="ns-detail" id="result-detail"></p>
+          <p class="ns-meta" id="result-meta"></p>
+        </div>
+        <p id="voice-message" class="ns-transcript" role="status"></p>
+        <canvas class="ns-wave" data-wave aria-hidden="true"></canvas>
+        <button class="ns-talk" type="button" id="talk-button">
+          <svg aria-hidden="true"><use href="#gb-mic"/></svg><span id="talk-label">Talk to Glovebox</span>
+        </button>
+      </div>
+
+      <article class="ns-side ns-spotify" data-panel="music">
+        <div class="ns-kind"><svg aria-hidden="true"><use href="#gb-track"/></svg>Spotify</div>
+        <div class="ns-eq" aria-hidden="true">{Array.from({ length: 24 }, () => <i />)}</div>
+        <p class="ns-say">“Play Love Story by Taylor Swift.”</p>
+        <div class="ns-foot">
+          <button class="ns-chip" type="button" id="spotify-connect"><svg aria-hidden="true"><use href="#gb-connect"/></svg>Connect Spotify</button>
+          <span id="spotify-status" class="ns-note" role="status"></span>
         </div>
       </article>
     </div>
   </section>
   <script>
     import "../drive/app.js";
+    import { mountCarScan } from "../car-scan.js";
+
+    const scan = mountCarScan(document.querySelector("[data-car]"));
+    const body = document.body;
+    const clock = document.getElementById("ns-clock");
+    const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
+    tick(); setInterval(tick, 15000);
+
+    // Light the service that just answered; pulse the car when the engineer speaks.
+    new MutationObserver(() => {
+      const kind = body.dataset.resultKind;
+      document.querySelectorAll("[data-link], [data-panel]").forEach((el) => {
+        el.classList.toggle("hot", (el.dataset.link || el.dataset.panel) === kind);
+      });
+      if (body.dataset.voiceState === "speaking") scan?.pulse();
+    }).observe(body, { attributes: true, attributeFilter: ["data-result-kind", "data-voice-state"] });
+
+    // Waveform follows the live voice state (no audio tap needed).
+    const cv = document.querySelector("[data-wave]");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let t = 0, level = 0;
+    const draw = () => {
+      requestAnimationFrame(draw);
+      const r = cv.getBoundingClientRect();
+      if (!r.width || document.hidden) return;
+      const dpr = Math.min(devicePixelRatio, 2);
+      if (cv.width !== Math.round(r.width * dpr)) { cv.width = r.width * dpr; cv.height = r.height * dpr; }
+      const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, r.width, r.height);
+      const s = body.dataset.voiceState;
+      const target = s === "speaking" ? .9 : s === "listening" ? .5 : s === "connecting" ? .2 : .04;
+      level += (target - level) * .08; if (!reduce) t += .045;
+      const mid = r.height / 2, n = Math.floor(r.width / 7);
+      g.fillStyle = s === "listening" ? "#eef3e6" : "#c8ff3a";
+      for (let i = 0; i < n; i++) {
+        const x = i / (n - 1), env = Math.sin(Math.PI * x) ** 1.6;
+        const a = Math.max(1, env * (.55 + .45 * Math.sin(t * 3.1 + x * 4) * Math.sin(t * 1.7 - x * 9)) * Math.abs(.6 + .4 * Math.sin(i * 1.3 + t * 6)) * level * (mid - 2));
+        g.globalAlpha = .35 + .65 * (a / mid); g.fillRect(i * 7, mid - a, 3, a * 2);
+      }
+    };
+    draw();
   </script>
 </CockpitShell>
