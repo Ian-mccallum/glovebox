@@ -1,4 +1,4 @@
-async function request(action, payload) {
+async function request(action, payload, signal) {
   const init = payload === undefined ? {} : {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -6,7 +6,7 @@ async function request(action, payload) {
   };
   let response;
   try {
-    response = await fetch("/api/spotify/" + action, { ...init, cache: "no-store" });
+    response = await fetch("/api/spotify/" + action, { ...init, signal, cache: "no-store" });
   } catch {
     throw new Error("The local Glovebox server is unreachable. Reopen Drive and try again.");
   }
@@ -15,24 +15,25 @@ async function request(action, payload) {
   return result;
 }
 
-export function createSpotify({ onResult }) {
+export function createSpotify({ onResult } = {}) {
   return {
     status: () => request("status"),
     async connect() {
       const { url } = await request("connect", {});
       window.location.assign(url);
     },
-    async playTrack({ title, artist } = {}) {
+    async playTrack({ title, artist } = {}, present = onResult, signal) {
       try {
-        const track = await request("play", { title, artist });
+        const track = await request("play", { title, artist }, signal);
         if (!track.ok) {
-          onResult({ source: "Spotify", title: "Playback unconfirmed", detail: track.message, meta: "" });
+          present?.({ source: "Spotify", title: "Playback unconfirmed", detail: track.message, meta: "" });
           return track;
         }
-        onResult({ source: "Spotify", title: track.title, detail: track.artist, meta: "Playing on " + track.device });
+        present?.({ source: "Spotify", title: track.title, detail: track.artist, meta: "Playing on " + track.device });
         return track;
       } catch (error) {
-        onResult({ source: "Spotify", title: "Playback unavailable", detail: error.message, meta: "" });
+        if (signal?.aborted) return { ok: false, message: "The voice session ended." };
+        present?.({ source: "Spotify", title: "Playback unavailable", detail: error.message, meta: "" });
         return { ok: false, message: error.message };
       }
     },

@@ -8,6 +8,7 @@ const spotifyButton = byId("spotify-connect");
 const locationButton = byId("use-location");
 const message = byId("voice-message");
 const mapsLink = byId("maps-link");
+let commandRevision = 0;
 const voiceLabels = {
   idle: ["Ready", "Talk to Glovebox"],
   connecting: ["Connecting", "Cancel connection"],
@@ -27,8 +28,16 @@ function renderResult({ source, title, detail, meta, mapsUrl }) {
   else mapsLink.removeAttribute("href");
 }
 
+function currentReadout(signal) {
+  const revision = ++commandRevision;
+  return (result) => {
+    if (revision === commandRevision && !signal?.aborted) renderResult(result);
+  };
+}
+
 function updateVoice(state, info = "") {
   const previous = talk.dataset.state;
+  if (state === "idle" || state === "error") commandRevision++;
   const [status, action] = voiceLabels[state] || voiceLabels.idle;
   talk.dataset.state = document.body.dataset.voiceState = state;
   byId("voice-state").textContent = status;
@@ -38,19 +47,19 @@ function updateVoice(state, info = "") {
   if (info || previous === "connecting" || state === "idle") message.textContent = info;
 }
 
-const routes = createRoutes({ onResult: renderResult });
-const spotify = createSpotify({ onResult: renderResult });
+const routes = createRoutes();
+const spotify = createSpotify();
 const voice = createVoice({
   tools: {
-    navigate_to: (params) => routes.navigate(params),
-    next_direction: () => routes.next(),
-    play_track: (params) => spotify.playTrack(params),
+    navigate_to: (params, { signal } = {}) => routes.navigate(params, currentReadout(signal), signal),
+    next_direction: (_params, { signal } = {}) => routes.next(currentReadout(signal)),
+    play_track: (params, { signal } = {}) => spotify.playTrack(params, currentReadout(signal), signal),
   },
   onState: updateVoice,
   onTranscript: (role, text) => {
     if (text) message.textContent = (role === "user" ? "You · " : "Glovebox · ") + text;
   },
-  onRaceResult: renderResult,
+  onRaceResult: (result) => currentReadout()(result),
 });
 
 talk.addEventListener("click", async () => {
@@ -76,15 +85,16 @@ locationButton.addEventListener("click", async () => {
 });
 
 const spotifyStatus = byId("spotify-status") || message;
-async function checkSpotify() {
+async function checkSpotify(keepFeedback = false) {
   const status = await spotify.status();
   const label = status.connected ? "Check Spotify" : "Connect Spotify";
   const buttonText = spotifyButton.lastChild;
   if (buttonText?.nodeType === Node.TEXT_NODE) buttonText.textContent = label;
   else spotifyButton.textContent = label;
+  if (keepFeedback && !status.connected) return status;
   if (status.message) spotifyStatus.textContent = status.message;
   else if (!status.configured) spotifyStatus.textContent = "Presenter setup required.";
-  else if (!query.has("spotify")) spotifyStatus.textContent = "Connect your Premium playback device.";
+  else spotifyStatus.textContent = "Connect your Premium playback device.";
   return status;
 }
 
@@ -101,8 +111,8 @@ spotifyButton.addEventListener("click", async () => {
 });
 
 const query = new URLSearchParams(location.search);
-if (query.has("spotify")) {
-  const outcome = query.get("spotify");
+const outcome = query.get("spotify");
+if (outcome) {
   const feedback = {
     connected: "Spotify connected.",
     denied: "Spotify authorization canceled. Select Connect Spotify to try again.",
@@ -114,5 +124,5 @@ if (query.has("spotify")) {
   const remaining = query.toString();
   history.replaceState(null, "", location.pathname + (remaining ? "?" + remaining : "") + location.hash);
 }
-void checkSpotify().catch(() => {});
+void checkSpotify(Boolean(outcome)).catch(() => {});
 window.addEventListener("pagehide", () => { void voice.stop(); });

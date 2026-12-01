@@ -23,11 +23,13 @@ export function createSpotifyPlayer({ sessions = spotifySessions, request = fetc
     let token = await sessions.access(id);
     async function send() {
       try {
+        const timeout = AbortSignal.timeout(4500);
         return await request("https://api.spotify.com/v1/" + path, {
-          ...options, signal: AbortSignal.timeout(4500),
+          ...options, signal: options.signal ? AbortSignal.any([timeout, options.signal]) : timeout,
           headers: { Authorization: "Bearer " + token, ...options.headers },
         });
       } catch {
+        if (options.signal?.aborted) throw new SpotifyError(408, "The voice session ended.");
         throw new SpotifyError(502, "Spotify did not respond in time. Check the playback device before trying again.");
       }
     }
@@ -50,8 +52,8 @@ export function createSpotifyPlayer({ sessions = spotifySessions, request = fetc
     return body ? JSON.parse(body) : null;
   }
 
-  async function device(id) {
-    const data = await api(id, "me/player/devices");
+  async function device(id, signal) {
+    const data = await api(id, "me/player/devices", { signal });
     return data?.devices?.find(item => item.is_active && !item.is_restricted && item.id);
   }
 
@@ -65,7 +67,7 @@ export function createSpotifyPlayer({ sessions = spotifySessions, request = fetc
         return { connected: error.status !== 401, ready: false, message: error.message };
       }
     },
-    async play(id, input) {
+    async play(id, input, signal) {
       const title = cleanInput(input?.title);
       const artist = cleanInput(input?.artist);
       const entry = sessions.get(id);
@@ -73,23 +75,24 @@ export function createSpotifyPlayer({ sessions = spotifySessions, request = fetc
       if (entry.playing) throw new SpotifyError(409, "A Spotify request is already in progress.");
       entry.playing = true;
       try {
-        const active = await device(id);
+        const active = await device(id, signal);
         if (!active) throw new SpotifyError(409, noDevice);
         const query = "track:" + title.replace(/[":]/g, " ") + " artist:" + artist.replace(/[":]/g, " ");
         const params = new URLSearchParams({ q: query, type: "track", limit: "10" });
-        const search = await api(id, "search?" + params);
+        const search = await api(id, "search?" + params, { signal });
         const track = findTrack(search?.tracks?.items, title, artist);
         if (!track) throw new SpotifyError(404, "Spotify could not match that song title and artist. Try the exact track name.");
         await api(id, "me/player/play?device_id=" + encodeURIComponent(active.id), {
-          method: "PUT", headers: { "Content-Type": "application/json" },
+          method: "PUT", signal, headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ uris: [track.uri] }),
         });
         // Spotify Connect may report the previous song briefly after accepting the command.
         for (const pause of [0, 350, 700, 1100, 1400]) {
+          if (signal?.aborted) break;
           if (pause) await delay(pause);
           let playback;
           try {
-            playback = await api(id, "me/player");
+            playback = await api(id, "me/player", { signal });
           } catch {
             break;
           }

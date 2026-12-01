@@ -59,14 +59,18 @@ export function createRoutes({
     };
   }
 
-  async function navigate({ destination } = {}, present = onResult) {
+  async function navigate({ destination } = {}, present = onResult, sessionSignal) {
     pending?.abort();
     const controller = new AbortController();
+    const cancel = () => controller.abort();
+    if (sessionSignal?.aborted) cancel();
+    else sessionSignal?.addEventListener("abort", cancel, { once: true });
     pending = controller;
     route = undefined;
     index = 0;
     const superseded = { ok: false, message: "A newer route request replaced this one." };
     try {
+      if (controller.signal.aborted) return superseded;
       const origin = await locate();
       if (controller.signal.aborted) return superseded;
       const response = await fetchImpl(endpoint, {
@@ -90,6 +94,7 @@ export function createRoutes({
       present?.({ source: "Google Maps", title: "Directions unavailable", detail: message, meta: "" });
       return { ok: false, message };
     } finally {
+      sessionSignal?.removeEventListener("abort", cancel);
       if (pending === controller) pending = undefined;
     }
   }

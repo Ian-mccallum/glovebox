@@ -29,7 +29,7 @@ export async function POST({ request, url, params, cookies }) {
     }
     if (params.action === "play") {
       const input = await request.json().catch(() => null);
-      return json(await player.play(id, input));
+      return json(await player.play(id, input, request.signal));
     }
     return json({ message: "Unknown Spotify action." }, 404);
   } catch (error) {

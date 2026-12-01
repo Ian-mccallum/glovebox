@@ -146,3 +146,20 @@ test("status only reports configuration and empty routes never become directions
   assert.equal(empty.status, 422);
   assert.match((await empty.json()).message, /no driving instructions/);
 });
+
+test("ending a voice session while waiting for GPS prevents a route request or cockpit update", async () => {
+  const session = new AbortController();
+  let returnPosition;
+  let requests = 0;
+  let updates = 0;
+  const routes = createRoutes({
+    geolocation: { getCurrentPosition(resolve) { returnPosition = resolve; } },
+    fetchImpl: async () => { requests++; return Response.json({}); },
+  });
+  const first = routes.navigate({ destination: "Memorial Stadium" }, () => { updates++; }, session.signal);
+  session.abort();
+  returnPosition({ coords: { latitude: 40.1, longitude: -88.2 } });
+  assert.equal((await first).ok, false);
+  assert.equal(requests, 0);
+  assert.equal(updates, 0);
+});
