@@ -15,6 +15,6 @@
   "dependencies": {
     "@astrojs/node": "11.1.14",
     "@elevenlabs/client": "1.38.0",
-    "astro": "7.3.5"
+    "astro": "7.4.13"
   }
 }
