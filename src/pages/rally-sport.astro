@@ -1,0 +1,33 @@
+---
+import CockpitShell from "../layouts/CockpitShell.astro";
+---
+<CockpitShell active="Rally Sport" description="Meet the Glovebox Rally Sport carbon-fiber co-driver module concept.">
+  <section class="hero hardware-hero" aria-labelledby="rally-title">
+    <div class="hero-picture" aria-hidden="true">
+      <img src="/assets/rally-module.webp" width="1536" height="1024" alt="" fetchpriority="high" />
+    </div>
+    <div class="frame hero-inner"><div class="hero-copy">
+      <p class="source-label">Motorsport hardware concept</p>
+      <h1 id="rally-title">Rally Sport</h1>
+      <p class="hero-detail">A lightweight carbon-fiber co-driver module, built around the crew’s intercom.</p>
+      <a class="section-link" href="#pace-note">Read a pace note <svg aria-hidden="true"><use href="#gb-down"/></svg></a>
+    </div></div>
+  </section>
+  <section class="hardware-details rally-details frame" id="pace-note" aria-labelledby="stage-title">
+    <article class="hardware-story">
+      <h2 id="stage-title">Stage rehearsal</h2>
+      <p>The module concept pairs the crew’s prepared notes with spoken calls through a helmet intercom. The driver hears each corner in sequence.</p>
+      <a class="replay-link" href="/race-replay/">Open race replay <svg aria-hidden="true"><use href="#gb-external"/></svg></a>
+    </article>
+    <figure class="pace-note">
+      <figcaption class="sample-label">Sample pace note</figcaption>
+      <div class="pace-content">
+        <svg viewBox="0 0 76 70" aria-hidden="true">
+          <path class="pace-line" d="M57 62V40c0-9-6-16-17-16H13m10-11L12 24l11 11"/>
+          <path class="crest-line" d="m13 55 8-7c5-4 9-4 14 0l8 7"/>
+        </svg>
+        <blockquote>“Sharp left<br/>over crest.”</blockquote>
+      </div>
+    </figure>
+  </section>
+</CockpitShell>
