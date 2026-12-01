@@ -12,7 +12,7 @@ import "../night-signal.css";
 
       <div class="ns-top">
         <span class="ns-time" id="ns-clock">--:--</span>
-        <span class="ns-links" aria-label="Connected services">
+        <span class="ns-links" role="group" aria-label="Cockpit services">
           <i data-link="route"><b></b>Google Maps</i>
           <i data-link="race"><b></b>Camry · ElevenLabs</i>
           <i data-link="music"><b></b>Spotify</i>
@@ -21,7 +21,7 @@ import "../night-signal.css";
       </div>
 
       <article class="ns-side ns-maps" data-panel="route">
-        <div class="ns-kind"><svg aria-hidden="true"><use href="#gb-route"/></svg>Google Maps</div>
+        <div class="ns-kind"><svg aria-hidden="true"><use href="#gb-route"/></svg>Google Maps <span class="ns-note">Route illustration</span></div>
         <svg class="ns-map" viewBox="0 0 240 200" aria-hidden="true">
           <g class="ns-streets">
             {Array.from({ length: 9 }, (_, i) => <path d={`M${12 + i * 26} 0 L${6 + i * 27} 200`} />)}

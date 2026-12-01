@@ -47,6 +47,7 @@ export function createRoutes({
     const step = index + 1;
     const total = route.steps.length;
     present?.({
+      kind: "route",
       source: "Google Maps",
       title: route.destination,
       detail: maneuver,

@@ -13,7 +13,7 @@ export function createRaceReplay(onResult, clock = () => performance.now()) {
   let startedAt = null;
   let phase = "ready";
   const sample = (title, detail, meta = "Cinder Ridge · Recorded lap") => {
-    onResult?.({ source: "Race simulation", title, detail, meta });
+    onResult?.({ kind: "race", source: "Race simulation", title, detail, meta });
     return { ok: true, message: "Simulated session. " + detail };
   };
   return ({ action }) => {

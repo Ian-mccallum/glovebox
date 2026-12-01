@@ -22,7 +22,7 @@
 .ns-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 11px/1 var(--ns-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .ns-links { display: flex; gap: 8px; }
 .ns-links i { display: inline-flex; gap: 8px; align-items: center; padding: 7px 10px; font-style: normal; border: 1px solid var(--rule); border-radius: 2px; transition: color .3s, background .3s, box-shadow .3s; }
-.ns-links b { width: 6px; height: 6px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 8px var(--ns-glow); }
+.ns-links b { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
 .ns-links i.hot { background: var(--signal); color: var(--ink); box-shadow: 0 0 24px var(--ns-glow); }
 .ns-links i.hot b { background: var(--ink); box-shadow: none; }
 .ns-state { display: inline-flex; gap: 9px; align-items: center; }
@@ -37,7 +37,7 @@ body[data-voice-state="error"] .ns-state i { background: var(--ns-red); }
 .ns-side.hot { opacity: 1; }
 .ns-kind { display: inline-flex; gap: 9px; align-items: center; font: 11px/1 var(--ns-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--signal); }
 .ns-kind svg, .ns-chip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-.ns-map { width: 100%; max-height: 42vh; overflow: visible; }
+.ns-map { width: 100%; height: auto; max-height: 30vh; overflow: visible; }
 .ns-streets path { fill: none; stroke: #c8ff3a1c; stroke-width: .8; }
 .ns-route { fill: none; stroke: var(--signal); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 6px var(--ns-glow)); transition: stroke-dashoffset 2.4s cubic-bezier(.23,1,.32,1); }
 .ns-maps.hot .ns-route { stroke-dashoffset: 0; }
@@ -62,6 +62,8 @@ body[data-voice-state="error"] .ns-state i { background: var(--ns-red); }
 .ns-source { font: 11px/1 var(--ns-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--signal); }
 .ns h1 { font: 400 clamp(26px, 3.4vw, 54px)/1.06 var(--ns-display); letter-spacing: -.03em; max-width: 20ch; text-wrap: balance; overflow-wrap: anywhere; }
 .ns-detail { max-width: 44ch; font: 300 clamp(13px, 1.05vw, 16px)/1.5 var(--ns-mono); color: #dfe8d2; text-wrap: balance; }
+body[data-result-kind="route"] .ns-source { text-transform: none; }
+body[data-result-kind="route"] .ns-detail { font-size: clamp(18px, 1.65vw, 26px); }
 .ns-meta { font: 11px/1.4 var(--ns-mono); letter-spacing: .08em; color: var(--muted); }
 .ns-transcript { min-height: 1.5em; max-width: 52ch; font: 300 12px/1.5 var(--ns-mono); color: var(--muted); }
 .ns-wave { width: 100%; height: clamp(44px, 7vh, 80px); margin-top: auto; }
@@ -73,7 +75,9 @@ body[data-voice-state="error"] .ns-state i { background: var(--ns-red); }
 .ns :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 
 @media (max-width: 900px) {
-  .ns-cluster { grid-template-columns: 1fr; gap: 20px; }
+  .ns { grid-template-columns: minmax(0, 1fr); overflow-x: clip; }
+  .ns-cluster { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .ns-top { flex-wrap: wrap; }
   .ns-voice { order: -1; grid-row: 2; min-height: 56svh; }
   .ns-bezel { clip-path: polygon(8% 0, 92% 0, 100% 3%, 100% 97%, 92% 100%, 8% 100%, 0 97%, 0 3%); }
   .ns-links i:nth-child(2) { display: none; }

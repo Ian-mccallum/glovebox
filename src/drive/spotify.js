@@ -29,7 +29,7 @@ export function createSpotify({ onResult } = {}) {
           present?.({ source: "Spotify", title: "Playback unconfirmed", detail: track.message, meta: "" });
           return track;
         }
-        present?.({ source: "Spotify", title: track.title, detail: track.artist, meta: "Playing on " + track.device });
+        present?.({ kind: "music", source: "Spotify", title: track.title, detail: track.artist, meta: "Playing on " + track.device });
         return track;
       } catch (error) {
         if (signal?.aborted) return { ok: false, message: "The voice session ended." };

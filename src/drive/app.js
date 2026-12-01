@@ -17,8 +17,8 @@ const voiceLabels = {
   error: ["Voice offline", "Try microphone again"],
 };
 
-function renderResult({ source, title, detail, meta, mapsUrl }) {
-  document.body.dataset.resultKind = source === "Google Maps" ? "route" : source === "Spotify" ? "music" : "race";
+function renderResult({ kind, source, title, detail, meta, mapsUrl }) {
+  document.body.dataset.resultKind = kind || "";
   byId("result-source").textContent = source || "Glovebox";
   byId("result-title").textContent = title || "";
   byId("result-detail").textContent = detail || "";
