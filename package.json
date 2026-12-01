@@ -13,6 +13,7 @@
     "node": ">=22.12.0"
   },
   "dependencies": {
+    "@astrojs/node": "11.1.14",
     "astro": "7.3.5"
   }
 }
