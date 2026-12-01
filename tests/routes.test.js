@@ -30,7 +30,7 @@ test("the first and next maneuvers use only Google's ordered steps and the Champ
     const body = JSON.parse(init.body);
     assert.equal(body.travelMode, "DRIVE");
     assert.match(body.destination.address, /1402 S First St, Champaign/);
-    assert.match(body.origin.address, /1800 S First St, Champaign/);
+    assert.match(body.origin.address, /1208 S 4th St, Champaign/);
     return exampleResponse(["First instruction returned by Google.", "Second instruction returned by Google."]);
   };
   const controller = createRoutes({
@@ -41,7 +41,7 @@ test("the first and next maneuvers use only Google's ordered steps and the Champ
   const first = await controller.navigate({ destination: "Memorial Stadium in Champaign, Illinois." });
   const second = controller.next();
   assert.equal(first.maneuver, "First instruction returned by Google.");
-  assert.match(first.message, /demo start/);
+  assert.match(first.message, /Siebel Center for Design.*presenter-provided start/);
   assert.equal(second.message, "Second instruction returned by Google.");
   assert.equal(controller.next().complete, true);
   assert.equal(calls, 1);
@@ -55,7 +55,6 @@ test("a granted device location is sent to Google; a different named destination
   let providerBody;
   const controller = createRoutes({
     geolocation: { getCurrentPosition: resolve => resolve({ coords, timestamp: Date.now() }) },
-    permissions: { query: async () => ({ state: "granted" }) },
     fetchImpl: (_, init) => computeRoute(localRequest(JSON.parse(init.body)), "test-only", async (_, request) => {
       providerBody = JSON.parse(request.body);
       return exampleResponse(["Use the supplied origin."]);
@@ -63,9 +62,32 @@ test("a granted device location is sent to Google; a different named destination
   });
   const first = await controller.navigate({ destination: "Memorial Stadium, Lincoln, Nebraska" });
   assert.equal(first.ok, true);
-  assert.equal(first.origin, "Your location");
+  assert.equal(first.origin, "Your current location");
   assert.deepEqual(providerBody.origin.location.latLng, coords);
   assert.equal(providerBody.destination.address, "Memorial Stadium, Lincoln, Nebraska");
+});
+
+test("an unanswered location prompt falls back to SCD and revoking permission discards a previous position", async () => {
+  let locationState = "waiting";
+  const starts = [];
+  const coords = { latitude: 40.1, longitude: -88.23 };
+  const controller = createRoutes({
+    locationTimeout: 10,
+    geolocation: { getCurrentPosition(resolve, reject) {
+      if (locationState === "granted") resolve({ coords });
+      if (locationState === "denied") reject({ code: 1 });
+    } },
+    fetchImpl: (_, init) => {
+      starts.push(JSON.parse(init.body).origin);
+      return Promise.resolve(Response.json({ destination: "Memorial Stadium", steps: ["Sample maneuver."], originLabel: "Test" }));
+    },
+  });
+  await controller.navigate({ destination: "Memorial Stadium" });
+  locationState = "granted";
+  await controller.navigate({ destination: "Memorial Stadium" });
+  locationState = "denied";
+  await controller.navigate({ destination: "Memorial Stadium" });
+  assert.deepEqual(starts, [null, coords, null]);
 });
 
 test("invalid inputs, missing configuration and rejected keys return actionable errors without fake steps", async () => {

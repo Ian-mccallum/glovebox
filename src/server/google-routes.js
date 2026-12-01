@@ -1,7 +1,7 @@
 import { isLocalRequest, json } from "./local-request.js";
 
 const endpoint = "https://routes.googleapis.com/directions/v2:computeRoutes";
-const demoAddress = "1800 S First St, Champaign, IL 61820, USA";
+const scdAddress = "1208 S 4th St, Champaign, IL 61820, USA";
 const stadiumAddress = "1402 S First St, Champaign, IL 61820, USA";
 const fieldMask = [
   "routes.legs.steps.navigationInstruction.instructions",
@@ -34,7 +34,7 @@ function directionsUrl(origin, destination, geocoding) {
   const params = new URLSearchParams({
     api: "1",
     travelmode: "driving",
-    origin: origin ? `${origin.latitude},${origin.longitude}` : demoAddress,
+    origin: origin ? `${origin.latitude},${origin.longitude}` : scdAddress,
     destination: destination.address,
   });
   if (geocoding?.origin?.placeId) params.set("origin_place_id", geocoding.origin.placeId);
@@ -70,7 +70,7 @@ export async function computeRoute(request, apiKey, fetchImpl = fetch) {
   if (!destination) return json({ message: "Give me a place or address to navigate to." }, 400);
   const origin = body.origin;
   if (origin != null && !validOrigin(origin)) return json({ message: "The starting coordinates are invalid. Try your location again." }, 400);
-  const originLabel = origin ? "Your location" : "State Farm Center, Champaign (demo start)";
+  const originLabel = origin ? "Your current location" : "Siebel Center for Design, Champaign (presenter-provided start)";
   const context = { destination: destination.name, originLabel, mapsUrl: directionsUrl(origin, destination) };
   if (!apiKey?.trim()) {
     return json({ ...context, message: "Google directions need a Routes API key. Set GOOGLE_ROUTES_API_KEY on the local server and restart Glovebox." }, 503);
@@ -82,7 +82,7 @@ export async function computeRoute(request, apiKey, fetchImpl = fetch) {
       redirect: "error",
       headers: { "Content-Type": "application/json", "X-Goog-Api-Key": apiKey.trim(), "X-Goog-FieldMask": fieldMask },
       body: JSON.stringify({
-        origin: origin ? { location: { latLng: { latitude: origin.latitude, longitude: origin.longitude } } } : { address: demoAddress },
+        origin: origin ? { location: { latLng: { latitude: origin.latitude, longitude: origin.longitude } } } : { address: scdAddress },
         destination: { address: destination.address },
         travelMode: "DRIVE",
         languageCode: "en-US",

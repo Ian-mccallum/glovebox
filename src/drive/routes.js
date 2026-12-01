@@ -1,65 +1,52 @@
 const endpoint = "/api/drive/routes";
-const demoStart = "State Farm Center in Champaign";
-const maxLocationAge = 120000;
+const fallbackStart = "Siebel Center for Design in Champaign";
 
 export function createRoutes({
   onResult,
   fetchImpl = fetch,
   geolocation = globalThis.navigator?.geolocation,
-  permissions = globalThis.navigator?.permissions,
+  locationTimeout = 4500,
 } = {}) {
-  let lastPosition;
+  let locationRequest;
   let pending;
   let route;
   let index = 0;
 
-  async function locate() {
+  function locate() {
     if (!geolocation) return null;
-    try {
-      const position = await new Promise((resolve, reject) => {
-        geolocation.getCurrentPosition(resolve, reject, { timeout: 4500, maximumAge: maxLocationAge });
-      });
-      lastPosition = {
-        coords: { latitude: position.coords.latitude, longitude: position.coords.longitude },
-        timestamp: position.timestamp || Date.now(),
-      };
-      return lastPosition.coords;
-    } catch {
-      lastPosition = undefined;
-      return null;
-    }
+    if (locationRequest) return locationRequest;
+    locationRequest = new Promise(resolve => {
+      // The geolocation API's timeout starts after permission is granted.
+      const timer = setTimeout(() => resolve(null), locationTimeout);
+      function finish(coords) {
+        clearTimeout(timer);
+        resolve(coords);
+      }
+      try {
+        geolocation.getCurrentPosition(
+          ({ coords }) => finish({ latitude: coords.latitude, longitude: coords.longitude }),
+          () => finish(null),
+          { timeout: locationTimeout, maximumAge: 60000 },
+        );
+      } catch {
+        finish(null);
+      }
+    }).finally(() => { locationRequest = undefined; });
+    return locationRequest;
   }
 
   async function requestLocation() {
     const position = await locate();
     return position
       ? { ok: true, message: "Your location will be used for the next route." }
-      : { ok: false, message: `Location is unavailable. Directions will start at ${demoStart}, the demo starting point.` };
+      : { ok: false, message: `Location is unavailable. Directions will use your specified start, ${fallbackStart}.` };
   }
 
-  async function permittedOrigin() {
-    let granted = false;
-    try {
-      if (permissions?.query) {
-        const permission = await permissions.query({ name: "geolocation" });
-        if (permission.state !== "granted") {
-          lastPosition = undefined;
-          return null;
-        }
-        granted = true;
-      }
-    } catch {
-      // Some browsers support location but do not expose its permission state.
-    }
-    if (lastPosition && Date.now() - lastPosition.timestamp < maxLocationAge) return lastPosition.coords;
-    return granted ? locate() : null;
-  }
-
-  function showManeuver() {
+  function showManeuver(present) {
     const maneuver = route.steps[index];
     const step = index + 1;
     const total = route.steps.length;
-    onResult?.({
+    present?.({
       source: "Google Maps",
       title: route.destination,
       detail: maneuver,
@@ -72,7 +59,7 @@ export function createRoutes({
     };
   }
 
-  async function navigate({ destination } = {}) {
+  async function navigate({ destination } = {}, present = onResult) {
     pending?.abort();
     const controller = new AbortController();
     pending = controller;
@@ -80,7 +67,7 @@ export function createRoutes({
     index = 0;
     const superseded = { ok: false, message: "A newer route request replaced this one." };
     try {
-      const origin = await permittedOrigin();
+      const origin = await locate();
       if (controller.signal.aborted) return superseded;
       const response = await fetchImpl(endpoint, {
         method: "POST",
@@ -92,29 +79,29 @@ export function createRoutes({
       if (controller.signal.aborted) return superseded;
       if (!response.ok || !Array.isArray(result.steps) || !result.steps.length) {
         const message = result.message || "Glovebox could not get directions. Try again.";
-        onResult?.({ source: "Google Maps", title: "Directions unavailable", detail: message, meta: result.originLabel || "", mapsUrl: result.mapsUrl });
+        present?.({ source: "Google Maps", title: "Directions unavailable", detail: message, meta: result.originLabel || "", mapsUrl: result.mapsUrl });
         return { ok: false, message };
       }
       route = result;
-      return showManeuver();
+      return showManeuver(present);
     } catch {
       if (controller.signal.aborted) return superseded;
       const message = "The local directions server could not be reached. Start Glovebox and try again.";
-      onResult?.({ source: "Google Maps", title: "Directions unavailable", detail: message, meta: "" });
+      present?.({ source: "Google Maps", title: "Directions unavailable", detail: message, meta: "" });
       return { ok: false, message };
     } finally {
       if (pending === controller) pending = undefined;
     }
   }
 
-  function next() {
+  function next(present = onResult) {
     if (pending) return { ok: false, message: "The route is still loading. Ask again in a moment." };
     if (!route) return { ok: false, message: "Ask me for a destination first." };
     if (index === route.steps.length - 1) {
       return { ok: true, complete: true, message: `That was the final maneuver for ${route.destination}.` };
     }
     index += 1;
-    return showManeuver();
+    return showManeuver(present);
   }
 
   async function getStatus() {
