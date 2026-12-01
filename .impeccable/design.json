@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:26:05Z",
+  "title": "Design System: Glovebox",
+  "extensions": {
+    "colorMeta": {
+      "steel": {
+        "displayName": "Steel",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0244 240.2)",
+          "oklch(27% 0.0244 240.2)",
+          "oklch(38% 0.0244 240.2)",
+          "oklch(50% 0.0244 240.2)",
+          "oklch(61% 0.0244 240.2)",
+          "oklch(73% 0.0244 240.2)",
+          "oklch(84% 0.0244 240.2)",
+          "oklch(95% 0.0244 240.2)"
+        ]
+      },
+      "charcoal": {
+        "displayName": "Charcoal",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0054 248.2)",
+          "oklch(27% 0.0054 248.2)",
+          "oklch(38% 0.0054 248.2)",
+          "oklch(50% 0.0054 248.2)",
+          "oklch(61% 0.0054 248.2)",
+          "oklch(73% 0.0054 248.2)",
+          "oklch(84% 0.0054 248.2)",
+          "oklch(95% 0.0054 248.2)"
+        ]
+      },
+      "off-white": {
+        "displayName": "Off White",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0076 241.7)",
+          "oklch(27% 0.0076 241.7)",
+          "oklch(38% 0.0076 241.7)",
+          "oklch(50% 0.0076 241.7)",
+          "oklch(61% 0.0076 241.7)",
+          "oklch(73% 0.0076 241.7)",
+          "oklch(84% 0.0076 241.7)",
+          "oklch(95% 0.0076 241.7)"
+        ]
+      },
+      "console": {
+        "displayName": "Console",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0124 248.4)",
+          "oklch(27% 0.0124 248.4)",
+          "oklch(38% 0.0124 248.4)",
+          "oklch(50% 0.0124 248.4)",
+          "oklch(61% 0.0124 248.4)",
+          "oklch(73% 0.0124 248.4)",
+          "oklch(84% 0.0124 248.4)",
+          "oklch(95% 0.0124 248.4)"
+        ]
+      },
+      "instrument": {
+        "displayName": "Instrument",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0128 248.5)",
+          "oklch(27% 0.0128 248.5)",
+          "oklch(38% 0.0128 248.5)",
+          "oklch(50% 0.0128 248.5)",
+          "oklch(61% 0.0128 248.5)",
+          "oklch(73% 0.0128 248.5)",
+          "oklch(84% 0.0128 248.5)",
+          "oklch(95% 0.0128 248.5)"
+        ]
+      },
+      "console-rule": {
+        "displayName": "Console Rule",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0173 241.5)",
+          "oklch(27% 0.0173 241.5)",
+          "oklch(38% 0.0173 241.5)",
+          "oklch(50% 0.0173 241.5)",
+          "oklch(61% 0.0173 241.5)",
+          "oklch(73% 0.0173 241.5)",
+          "oklch(84% 0.0173 241.5)",
+          "oklch(95% 0.0173 241.5)"
+        ]
+      },
+      "control-fill": {
+        "displayName": "Control Fill",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0156 241.8)",
+          "oklch(27% 0.0156 241.8)",
+          "oklch(38% 0.0156 241.8)",
+          "oklch(50% 0.0156 241.8)",
+          "oklch(61% 0.0156 241.8)",
+          "oklch(73% 0.0156 241.8)",
+          "oklch(84% 0.0156 241.8)",
+          "oklch(95% 0.0156 241.8)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The compact-width Archivo hero heading."
+      },
+      "headline": {
+        "displayName": "Section Headline",
+        "purpose": "The Archivo platform and experience headings."
+      },
+      "body": {
+        "displayName": "Editorial Body",
+        "purpose": "Supporting copy beneath the hero headline."
+      },
+      "label": {
+        "displayName": "Instrument Label",
+        "purpose": "Speaker names, statuses, and metric labels."
+      },
+      "reading": {
+        "displayName": "Instrument Reading",
+        "purpose": "Tabular metric readings with compact units."
+      }
+    },
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.23, 1, .32, 1)",
+        "purpose": "Control movement, image settling, and editorial reveals."
+      },
+      {
+        "name": "press",
+        "value": "150ms",
+        "purpose": "The filled and outlined buttons settle into their pressed scale."
+      },
+      {
+        "name": "reveal",
+        "value": "730ms",
+        "purpose": "Section content reveals once on entry."
+      },
+      {
+        "name": "lens-settle",
+        "value": "1.9s",
+        "purpose": "The tunnel image settles to its resting crop."
+      },
+      {
+        "name": "route-draw",
+        "value": "940ms",
+        "purpose": "The navigation route draws on entry and after adding the fuel stop."
+      },
+      {
+        "name": "steel-light",
+        "value": "11s",
+        "purpose": "The looping steel light sweep behind the hero content."
+      },
+      {
+        "name": "signal-arrive",
+        "value": "600ms",
+        "purpose": "The capability nodes pulse on entry with a 130ms stagger."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-hero",
+        "value": "1020px"
+      },
+      {
+        "name": "balanced-columns",
+        "value": "880px"
+      },
+      {
+        "name": "stacked",
+        "value": "670px"
+      },
+      {
+        "name": "narrow",
+        "value": "370px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hero action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The filled steel action on the grayscale tunnel artwork.",
+      "html": "<a class=\"ds-hero-action\" href=\"#experience\">Experience Glovebox <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></a>",
+      "css": ".ds-hero-action { display: inline-flex; width: max-content; min-height: 56px; align-items: center; justify-content: space-between; gap: 31px; padding: 0 17px 0 20px; border-radius: 3px; background: #c9d3db; color: #0b0e11; font: 620 14px/1.15 Geist, Arial, sans-serif; text-decoration: none; transition: background-color 180ms ease, color 180ms ease, transform 150ms var(--ease, cubic-bezier(.23, 1, .32, 1)); }\n.ds-hero-action svg { font-size: 20px; transition: transform 220ms var(--ease, cubic-bezier(.23, 1, .32, 1)); }\n.ds-hero-action:hover { background: #f4f8fb; }\n.ds-hero-action:hover svg { transform: translateX(3px); }\n.ds-hero-action:active { transform: scale(.97); }\n.ds-hero-action:focus-visible { outline: 2px solid var(--steel, #b4c4d0); outline-offset: 5px; }\n@media (max-width: 670px) { .ds-hero-action { min-height: 49px; gap: 26px; } }\n@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }"
+    },
+    {
+      "name": "Playback control",
+      "kind": "button",
+      "refersTo": "button-playback",
+      "description": "The outlined play and stop control beneath the transcript.",
+      "html": "<button class=\"ds-play-button\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 5 11 7-11 7z\" fill=\"currentColor\" stroke=\"none\"/></svg>Play response</button>",
+      "css": ".ds-play-button { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; gap: 6px; padding-inline: 10px; border: 1px solid #52606b; border-radius: 3px; background: #20262c; color: var(--paper, #e4e9ed); font: 560 12px Geist, Arial, sans-serif; transition: background-color 180ms ease, transform 150ms var(--ease, cubic-bezier(.23, 1, .32, 1)); cursor: pointer; }\n.ds-play-button svg { font-size: 17px; }\n.ds-play-button:not(:disabled):hover { background: #313c45; }\n.ds-play-button:disabled { color: #9ca09f; cursor: default; }\n.ds-play-button:active { transform: scale(.97); }\n.ds-play-button:focus-visible { outline: 2px solid var(--steel, #b4c4d0); outline-offset: 5px; }\n@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }"
+    },
+    {
+      "name": "Scenario action",
+      "kind": "button",
+      "refersTo": "button-scenario-action",
+      "description": "A compact filled control for the action offered by the response.",
+      "html": "<button class=\"ds-action-button\" type=\"button\">Add fuel stop <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></button>",
+      "css": ".ds-action-button { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; gap: 6px; padding-inline: 10px; border: 1px solid transparent; border-radius: 3px; background: var(--paper, #e4e9ed); color: #161616; font: 560 12px Geist, Arial, sans-serif; transition: background-color 180ms ease, transform 150ms var(--ease, cubic-bezier(.23, 1, .32, 1)); cursor: pointer; }\n.ds-action-button svg { font-size: 17px; }\n.ds-action-button:not(:disabled):hover { background: #eef4f9; }\n.ds-action-button:disabled { background: #303a42; color: #dce4ea; cursor: default; }\n.ds-action-button:active { transform: scale(.97); }\n.ds-action-button:focus-visible { outline: 2px solid var(--steel, #b4c4d0); outline-offset: 5px; }\n@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }"
+    },
+    {
+      "name": "Header navigation",
+      "kind": "nav",
+      "refersTo": "nav-experience",
+      "description": "The lowercase wordmark and the outlined Experience link.",
+      "html": "<div class=\"ds-header\"><a class=\"ds-wordmark\" href=\"#top\" aria-label=\"Glovebox home\"><svg viewBox=\"0 0 32 24\" aria-hidden=\"true\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12h5l3-8 5 16 5-16 4 8h6\"/></svg><span>glovebox</span></a><nav class=\"ds-nav\" aria-label=\"Main navigation\"><a class=\"ds-nav-link\" href=\"#platform\">The platform</a><a class=\"ds-nav-link ds-nav-cta\" href=\"#experience\">Experience <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 18 18 6M7 6h11v11\"/></svg></a></nav></div>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 75px; padding-inline: 20px; background: #0b0d0f; border-bottom: 1px solid #2c2d2d; color: var(--paper, #e4e9ed); font-family: Geist, Arial, sans-serif; }\n.ds-header a { text-decoration: none; }\n.ds-wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--paper, #e4e9ed); font: 675 31px/.95 Geist, Arial, sans-serif; letter-spacing: -.04em; }\n.ds-wordmark svg { color: var(--steel, #b4c4d0); width: 29px; height: 25px; }\n.ds-nav { display: flex; align-items: center; gap: clamp(23px, 4vw, 56px); }\n.ds-nav-link { display: inline-flex; align-items: center; gap: 12px; color: #c5cbd0; font-size: 14px; padding-block: 12px; white-space: nowrap; transition: color 160ms ease; }\n.ds-nav-link:hover { color: var(--paper, #e4e9ed); }\n.ds-nav-cta { padding-inline: 16px; border: 1px solid #515253; border-radius: 3px; color: var(--paper, #e4e9ed); transition: background-color 180ms ease, border-color 180ms ease; }\n.ds-nav-cta:hover { background: #2a2b2b; border-color: #858585; }\n.ds-nav-cta svg { font-size: 16px; }\n.ds-header a:focus-visible { outline: 2px solid var(--steel, #b4c4d0); outline-offset: 5px; }\n@media (max-width: 670px) { .ds-header { min-height: 62px; } .ds-wordmark { font-size: 27px; gap: 7px; } .ds-wordmark svg { width: 23px; height: 21px; } .ds-nav-link:not(.ds-nav-cta) { display: none; } .ds-nav-cta { padding: 10px 12px; gap: 5px; } }\n@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }"
+    },
+    {
+      "name": "Background motion control",
+      "kind": "button",
+      "refersTo": "motion-control",
+      "description": "The hero rail's pause state with a 44px circular target.",
+      "html": "<button type=\"button\" class=\"ds-motion-control\" aria-label=\"Pause background motion\" title=\"Pause background motion\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6v12m6-12v12\"/></svg></button>",
+      "css": ".ds-motion-control { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #8c9ca85f; border-radius: 50%; color: #dde7ef; background: #10161a78; transition: border-color 180ms ease, background-color 180ms ease; cursor: pointer; }\n.ds-motion-control:hover { background: #27343e; border-color: #8c9ca8; }\n.ds-motion-control:focus-visible { outline: 2px solid var(--steel, #b4c4d0); outline-offset: 5px; }\n.ds-motion-control svg { width: 19px; height: 19px; }\n@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }"
+    },
+    {
+      "name": "Capability diagram",
+      "kind": "custom",
+      "refersTo": "capability-diagram",
+      "description": "A waveform source with three connected scenario destinations.",
+      "html": "<div class=\"ds-signal-map\"><a class=\"ds-signal-source\" href=\"#experience\" aria-label=\"Experience Glovebox\"><svg aria-hidden=\"true\" viewBox=\"0 0 32 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12h5l3-8 5 16 5-16 4 8h6\"/></svg></a><span class=\"ds-signal-branch\" aria-hidden=\"true\"></span><div class=\"ds-signal-destinations\" role=\"group\" aria-label=\"Explore a scenario\"><a href=\"#experience\" data-scenario-link=\"navigation\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"17\" r=\"2\"/><circle cx=\"18\" cy=\"7\" r=\"2\"/><path d=\"M8 17h7a3 3 0 0 0 0-6H9a2 2 0 1 1 0-4h7\"/></svg><span>Navigation</span></a><a href=\"#experience\" data-scenario-link=\"vehicle\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 10 2-5h12l2 5m1 6H3v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zm-16 0v3m14-3v3M6 13h2m8 0h2\"/></svg><span>Vehicle health</span></a><a href=\"#experience\" data-scenario-link=\"audio\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4\"/></svg><span>Audio</span></a></div></div>",
+      "css": ".ds-signal-map { position: relative; isolation: isolate; display: grid; grid-template-columns: 76px 39px minmax(0, 1fr); align-items: center; width: min(100%, 456px); color: var(--steel, #b4c4d0); font-family: Geist, Arial, sans-serif; }\n.ds-signal-source, .ds-signal-destinations a svg { border: 1px solid #8599a985; background: #151e25; transition: border-color 180ms ease, background-color 180ms ease; }\n.ds-signal-source { display: grid; place-items: center; height: 76px; border-radius: 50%; color: inherit; transform: translateY(-11px); }\n.ds-signal-source svg { width: 40px; height: 33px; }\n.ds-signal-source:hover, .ds-signal-destinations a:hover svg { border-color: #c9d6df; background-color: #293843; }\n.ds-signal-map a:focus-visible { outline: 2px solid var(--steel, #b4c4d0); outline-offset: 5px; }\n.ds-signal-branch { height: 1px; background: #758a9b; transform: translateY(-11px); }\n.ds-signal-destinations { position: relative; display: flex; justify-content: space-between; gap: 9px; }\n.ds-signal-destinations::before { content: \"\"; position: absolute; inset: 24px 25px auto 0; height: 1px; background: #758a9b; z-index: -1; }\n.ds-signal-destinations a { display: grid; grid-template-rows: 48px auto; justify-items: center; gap: 9px; min-width: 48px; color: #c9d3db; font-size: 11px; font-weight: 590; text-align: center; white-space: nowrap; text-decoration: none; }\n.ds-signal-destinations a svg { box-sizing: border-box; width: 48px; height: 48px; padding: 12px; border-radius: 50%; animation: ds-signal-arrive 600ms var(--ease, cubic-bezier(.23, 1, .32, 1)) both; }\n.ds-signal-destinations a:nth-child(2) svg { animation-delay: 130ms; }\n.ds-signal-destinations a:nth-child(3) svg { animation-delay: 260ms; }\n@keyframes ds-signal-arrive { 0%, 100% { border-color: #8599a985; } 35% { border-color: #dae9f3; background-color: #364650; } }\n@media (max-width: 670px) { .ds-signal-map { grid-template-columns: 55px 22px minmax(0, 1fr); } .ds-signal-source { height: 55px; } .ds-signal-source svg { width: 32px; height: 27px; } }\n@media (max-width: 370px) { .ds-signal-destinations a { font-size: 10px; } }\n@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }"
+    },
+    {
+      "name": "Simulation flag",
+      "kind": "chip",
+      "description": "The console's single Simulated drive badge with a steel dot.",
+      "html": "<span class=\"ds-demo-tag\"><i aria-hidden=\"true\"></i>Simulated drive</span>",
+      "css": ".ds-demo-tag { display: inline-flex; gap: 8px; align-items: center; color: #c5cdd4; font: 11px var(--mono, \"Geist Mono\", monospace); letter-spacing: .075em; text-transform: uppercase; white-space: nowrap; padding: 6px 9px; border: 1px solid #3c4b55; border-radius: 2px; background: #192027; }\n.ds-demo-tag i { width: 5px; height: 5px; border-radius: 50%; background: var(--steel, #b4c4d0); }",
+      "refersTo": "simulation-badge"
+    },
+    {
+      "name": "Scenario tabs",
+      "kind": "nav",
+      "description": "Navigation selected with a steel underline and line icon.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Drive scenarios\"><button type=\"button\" role=\"tab\" aria-selected=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"17\" r=\"2\"/><circle cx=\"18\" cy=\"7\" r=\"2\"/><path d=\"M8 17h7a3 3 0 0 0 0-6H9a2 2 0 1 1 0-4h7\"/></svg>Navigation</button><button type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 10 2-5h12l2 5m1 6H3v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zm-16 0v3m14-3v3M6 13h2m8 0h2\"/></svg>Vehicle health</button><button type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4\"/></svg>Audio</button></div>",
+      "css": ".ds-tabs { display: flex; align-items: stretch; gap: clamp(12px, 2.25vw, 32px); width: max-content; max-width: 100%; padding-inline: 14px; background: #151a1f; border-bottom: 1px solid #303940; }\n.ds-tabs button { position: relative; display: inline-flex; align-items: center; min-height: 63px; gap: 8px; padding-inline: 1px; background: none; border: 0; color: #a5b1bb; font: 550 13px Geist, Arial, sans-serif; white-space: nowrap; transition: color 180ms ease; cursor: pointer; }\n.ds-tabs button:hover, .ds-tabs [aria-selected=\"true\"] { color: var(--paper, #e4e9ed); }\n.ds-tabs button:focus-visible { outline: 2px solid var(--steel, #b4c4d0); outline-offset: -3px; }\n.ds-tabs [aria-selected=\"true\"]::after { content: \"\"; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--steel, #b4c4d0); }\n.ds-tabs svg { font-size: 18px; }\n.ds-tabs [aria-selected=\"true\"] svg { color: var(--steel, #b4c4d0); }\n@media (max-width: 670px) { .ds-tabs { gap: 8px; } .ds-tabs button { min-height: 48px; gap: 5px; } .ds-tabs svg { font-size: 16px; } }\n@media (max-width: 370px) { .ds-tabs button { font-size: 12px; } }\n@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }"
+    },
+    {
+      "name": "Instrument readout",
+      "kind": "card",
+      "refersTo": "route-instrument",
+      "description": "A static preview of the instrument labels and navigation metrics.",
+      "html": "<div class=\"ds-instrument\"><div class=\"ds-instrument-meta\"><div><span>Destination</span><strong>Chicago, IL</strong></div><span>Route preview</span></div><div class=\"ds-instrument-foot\"><div><strong>135 <small>mi</small></strong><span>Trip distance</span></div><div><strong>64 <small>mi</small></strong><span>Fuel range</span></div></div></div>",
+      "css": ".ds-instrument { display: grid; min-width: 210px; background: var(--map-background, #10151a); color: var(--paper, #e4e9ed); border: 1px solid #303940; font-family: Geist, Arial, sans-serif; }\n.ds-instrument-meta, .ds-instrument-foot { display: flex; align-items: flex-start; gap: 8px; padding-inline: clamp(17px, 2.8vw, 42px); }\n.ds-instrument-meta { justify-content: space-between; padding-block: 28px 24px; }\n.ds-instrument-meta div, .ds-instrument-foot div { display: grid; gap: 3px; }\n.ds-instrument span { color: #a9b5bf; font: 11px/1.4 var(--mono, \"Geist Mono\", monospace); letter-spacing: .11em; text-transform: uppercase; }\n.ds-instrument-meta > span { color: #c3ced8; text-align: right; margin-top: 3px; }\n.ds-instrument-meta strong { font-size: clamp(21px, 2.45vw, 34px); font-weight: 540; letter-spacing: -.035em; }\n.ds-instrument-foot { gap: clamp(24px, 5vw, 80px); padding-block: 13px 21px; background: #11171c; border-top: 1px solid #303940; }\n.ds-instrument-foot strong { font-family: var(--mono, \"Geist Mono\", monospace); font-size: clamp(21px, 2.5vw, 31px); font-weight: 440; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }\n.ds-instrument-foot small { font-size: .53em; color: #adb9c2; letter-spacing: 0; }"
+    },
+    {
+      "name": "Voice waveform",
+      "kind": "custom",
+      "refersTo": "voice-waveform",
+      "description": "A finite ambient pulse using the hero bar pattern.",
+      "html": "<div class=\"ds-wave\" aria-hidden=\"true\"><i style=\"--wave-rest:0.08;--wave-peak:0.13;--wave-ink:0.38;--wave-delay:-0ms;--wave-speed:520ms\"></i><i style=\"--wave-rest:0.20;--wave-peak:0.27;--wave-ink:0.53;--wave-delay:-89ms;--wave-speed:599ms\"></i><i style=\"--wave-rest:0.21;--wave-peak:0.36;--wave-ink:0.60;--wave-delay:-178ms;--wave-speed:678ms\"></i><i style=\"--wave-rest:0.36;--wave-peak:0.36;--wave-ink:0.66;--wave-delay:-267ms;--wave-speed:757ms\"></i><i style=\"--wave-rest:0.35;--wave-peak:0.43;--wave-ink:0.71;--wave-delay:-356ms;--wave-speed:836ms\"></i><i style=\"--wave-rest:0.29;--wave-peak:0.52;--wave-ink:0.76;--wave-delay:-445ms;--wave-speed:915ms\"></i><i style=\"--wave-rest:0.50;--wave-peak:0.47;--wave-ink:0.79;--wave-delay:-534ms;--wave-speed:994ms\"></i><i style=\"--wave-rest:0.26;--wave-peak:0.64;--wave-ink:0.83;--wave-delay:-623ms;--wave-speed:593ms\"></i><i style=\"--wave-rest:0.55;--wave-peak:0.53;--wave-ink:0.86;--wave-delay:-2ms;--wave-speed:672ms\"></i><i style=\"--wave-rest:0.48;--wave-peak:0.60;--wave-ink:0.89;--wave-delay:-91ms;--wave-speed:751ms\"></i><i style=\"--wave-rest:0.41;--wave-peak:0.67;--wave-ink:0.91;--wave-delay:-180ms;--wave-speed:830ms\"></i><i style=\"--wave-rest:0.64;--wave-peak:0.58;--wave-ink:0.93;--wave-delay:-269ms;--wave-speed:909ms\"></i><i style=\"--wave-rest:0.28;--wave-peak:0.79;--wave-ink:0.95;--wave-delay:-358ms;--wave-speed:988ms\"></i><i style=\"--wave-rest:0.67;--wave-peak:0.60;--wave-ink:0.97;--wave-delay:-447ms;--wave-speed:587ms\"></i><i style=\"--wave-rest:0.47;--wave-peak:0.73;--wave-ink:0.98;--wave-delay:-536ms;--wave-speed:666ms\"></i><i style=\"--wave-rest:0.51;--wave-peak:0.72;--wave-ink:0.99;--wave-delay:-625ms;--wave-speed:745ms\"></i><i style=\"--wave-rest:0.70;--wave-peak:0.63;--wave-ink:0.99;--wave-delay:-4ms;--wave-speed:824ms\"></i><i style=\"--wave-rest:0.50;--wave-peak:0.74;--wave-ink:1.00;--wave-delay:-93ms;--wave-speed:903ms\"></i><i style=\"--wave-rest:0.57;--wave-peak:0.71;--wave-ink:1.00;--wave-delay:-182ms;--wave-speed:982ms\"></i><i style=\"--wave-rest:0.63;--wave-peak:0.67;--wave-ink:1.00;--wave-delay:-271ms;--wave-speed:581ms\"></i><i style=\"--wave-rest:0.59;--wave-peak:0.69;--wave-ink:0.99;--wave-delay:-360ms;--wave-speed:660ms\"></i><i style=\"--wave-rest:0.45;--wave-peak:0.75;--wave-ink:0.99;--wave-delay:-449ms;--wave-speed:739ms\"></i><i style=\"--wave-rest:0.69;--wave-peak:0.61;--wave-ink:0.98;--wave-delay:-538ms;--wave-speed:818ms\"></i><i style=\"--wave-rest:0.43;--wave-peak:0.74;--wave-ink:0.97;--wave-delay:-627ms;--wave-speed:897ms\"></i><i style=\"--wave-rest:0.60;--wave-peak:0.62;--wave-ink:0.95;--wave-delay:-6ms;--wave-speed:976ms\"></i><i style=\"--wave-rest:0.46;--wave-peak:0.67;--wave-ink:0.93;--wave-delay:-95ms;--wave-speed:575ms\"></i><i style=\"--wave-rest:0.61;--wave-peak:0.56;--wave-ink:0.91;--wave-delay:-184ms;--wave-speed:654ms\"></i><i style=\"--wave-rest:0.34;--wave-peak:0.68;--wave-ink:0.89;--wave-delay:-273ms;--wave-speed:733ms\"></i><i style=\"--wave-rest:0.46;--wave-peak:0.57;--wave-ink:0.86;--wave-delay:-362ms;--wave-speed:812ms\"></i><i style=\"--wave-rest:0.53;--wave-peak:0.50;--wave-ink:0.83;--wave-delay:-451ms;--wave-speed:891ms\"></i><i style=\"--wave-rest:0.28;--wave-peak:0.58;--wave-ink:0.79;--wave-delay:-540ms;--wave-speed:970ms\"></i><i style=\"--wave-rest:0.45;--wave-peak:0.44;--wave-ink:0.76;--wave-delay:-629ms;--wave-speed:569ms\"></i><i style=\"--wave-rest:0.25;--wave-peak:0.49;--wave-ink:0.71;--wave-delay:-8ms;--wave-speed:648ms\"></i><i style=\"--wave-rest:0.37;--wave-peak:0.36;--wave-ink:0.66;--wave-delay:-97ms;--wave-speed:727ms\"></i><i style=\"--wave-rest:0.22;--wave-peak:0.36;--wave-ink:0.60;--wave-delay:-186ms;--wave-speed:806ms\"></i><i style=\"--wave-rest:0.20;--wave-peak:0.27;--wave-ink:0.53;--wave-delay:-275ms;--wave-speed:885ms\"></i><i style=\"--wave-rest:0.08;--wave-peak:0.13;--wave-ink:0.38;--wave-delay:-364ms;--wave-speed:964ms\"></i></div>",
+      "css": ".ds-wave { display: flex; align-items: center; gap: 4px; height: 34px; color: var(--steel, #b4c4d0); }\n.ds-wave i { display: block; width: 2px; height: 100%; border-radius: 1px; background: currentColor; transform: scaleY(var(--wave-rest)); opacity: var(--wave-ink); animation: ds-wave-shape var(--wave-speed) var(--wave-delay) ease-in-out 4 alternate; }\n@keyframes ds-wave-shape { from { transform: scaleY(var(--wave-rest)); } to { transform: scaleY(var(--wave-peak)); } }\n@media (max-width: 670px) { .ds-wave { height: 29px; gap: 3px; } .ds-wave i { width: 2px; } }\n@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Cinematic automotive intelligence",
+    "overview": "Glovebox pairs grayscale automotive photography with black and steel-gray surfaces. Oversized headlines and negative space leave room for the tunnel and cockpit images. The capability diagram connects a single waveform to the three parts of the drive through labeled line icons.\n\nThe hero's animated steel strands follow the perspective of the tunnel. In the demo, finer lines frame the conversation and instrument, and steel highlights carry through to the route, gauge, and responsive waveform.",
+    "keyCharacteristics": [
+      "Black and charcoal surfaces with cool steel signals and off-white text.",
+      "Grayscale tunnel and cockpit photography with dark scrims.",
+      "Tightly tracked Archivo headlines, Geist copy, and Geist Mono readings.",
+      "Labeled line icons that connect the platform to its interactive scenarios.",
+      "Quiet background motion with a visible pause control."
+    ],
+    "rules": [
+      {
+        "name": "The Steel Signal Rule",
+        "body": "Use steel to show identity, focus, selection, and activity within the black-and-gray palette.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use grayscale imagery, dark surfaces, and steel activity cues throughout.",
+      "Do use labeled graphics to show relationships and keep action copy brief.",
+      "Do keep the simulation badge visible and give essential audio and visual states a text equivalent."
+    ],
+    "donts": [
+      "Don't use orange accents or static white section backgrounds.",
+      "Don't let continuous background motion interfere with legibility or the product demo."
+    ]
+  }
+}

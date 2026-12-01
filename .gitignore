@@ -1,0 +1,7 @@
+.env
+.env.*
+dist/
+node_modules/
+.impeccable/review/
+.aws/
+.codex/
