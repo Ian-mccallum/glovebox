@@ -31,7 +31,7 @@ test("every scripted response and the driving playlist have bundled audio", asyn
     [scenario.clip, scenario.after?.clip].filter(Boolean),
   );
   for (const clip of [...clips, "midnight-drive"]) {
-    const file = await readFile(new URL(`../assets/${clip}.mp3`, import.meta.url));
+    const file = await readFile(new URL(`../public/assets/${clip}.mp3`, import.meta.url));
     assert.ok(file.length > 1024, `${clip} must include audio data`);
   }
 });

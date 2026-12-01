@@ -19,7 +19,7 @@ description: Write and design visual-first marketing pages for glovebox (the Fey
 | Main event | Experience Glovebox. Use the Chicago drive to show how one conversation connects navigation, estimated fuel range, and entertainment. Let the product experience communicate the value. |
 | Look and voice | A premium, cinematic automotive brand. Black and gray surfaces, off-white typography, cool steel gray accents, oversized type, and generous negative space. Use an animated background, automotive imagery, a responsive voice waveform, and editorial composition. Show relationships, states, and capabilities with graphics where possible. Keep the copy concise and confident. |
 | Must not | Present simulated telemetry or diagnostics as real or verified. Avoid safety-critical controls, orange accents, static white section backgrounds, text walls, generic AI startup aesthetics, purple gradients, AI orbs, excessive rounded cards, and stock illustrations. |
-| Stack | HTML, CSS, JavaScript, and WebGL |
+| Stack | Astro, CSS, JavaScript, and WebGL |
 | UI lives in | `src/` |
 
 Copy is only as good as the facts under it. Read `PRODUCT.md`, the README and any docs before writing. If a row says "fill in", ask for it first.

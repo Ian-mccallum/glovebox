@@ -53,7 +53,7 @@ export function connectPlayback(onLevel) {
       else callbacks.end();
     }
 
-    player.src = new URL(`../assets/${clip}.mp3`, import.meta.url);
+    player.src = `${import.meta.env.BASE_URL}assets/${clip}.mp3`;
     player.onended = () => finish(false);
     player.onerror = () => finish(true);
     player.play().then(() => {

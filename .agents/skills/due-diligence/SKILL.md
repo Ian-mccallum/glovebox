@@ -15,7 +15,7 @@ description: Check that a proposed feature or plan for glovebox does not duplica
 | | |
 |---|---|
 | Product | A voice-first automotive intelligence platform. Give the car you already own a voice. Vehicle intelligence, navigation, entertainment, and diagnostics connected through one conversation. |
-| Stack | HTML, CSS, JavaScript, and WebGL |
+| Stack | Astro, CSS, JavaScript, and WebGL |
 | Must not | Present simulated telemetry or diagnostics as real or verified. Avoid safety-critical controls, orange accents, static white section backgrounds, text walls, generic AI startup aesthetics, purple gradients, AI orbs, excessive rounded cards, and stock illustrations. |
 
 ## The ladder (stop at the first rung that works)

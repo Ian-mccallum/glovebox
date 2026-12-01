@@ -17,7 +17,7 @@ description: Run a security audit of recent changes in glovebox (OWASP Top 10, s
 | Product | A voice-first automotive intelligence platform. Give the car you already own a voice. Vehicle intelligence, navigation, entertainment, and diagnostics connected through one conversation. |
 | For | Drivers who want to keep the car they already own and make it intelligent. |
 | Must not | Present simulated telemetry or diagnostics as real or verified. Avoid safety-critical controls, orange accents, static white section backgrounds, text walls, generic AI startup aesthetics, purple gradients, AI orbs, excessive rounded cards, and stock illustrations. |
-| Stack | HTML, CSS, JavaScript, and WebGL |
+| Stack | Astro, CSS, JavaScript, and WebGL |
 
 Who could be harmed if this goes wrong? Write one sentence before starting. It sets severity.
 
