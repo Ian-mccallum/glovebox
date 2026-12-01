@@ -1,8 +1,23 @@
-import { Conversation } from "@elevenlabs/client";
 import { createRaceReplay } from "./race.js";
 
 export const agentId = "agent_5501m8qn2kjyff5vxec7kbk6yxk2";
 const driveContext = "Glovebox Drive connected. The browser can run play_track, navigate_to, and next_direction. Wait for each provider’s result and speak its message. Race replay actions use cockpit_action.";
+let sdk;
+
+function loadSdk() {
+  sdk ??= import("@elevenlabs/client").catch((error) => {
+    sdk = null;
+    throw error;
+  });
+  return sdk;
+}
+
+// The browser SDK installs its iOS audio-unlock listener before the first tap.
+// Other platforms can defer the voice transport until the presenter opens the radio.
+if (typeof window !== "undefined" && (/iPad|iPhone|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))) {
+  void loadSdk().catch(() => {});
+}
 
 function voiceError(error) {
   const text = String(error?.message ?? error ?? "");
@@ -17,7 +32,7 @@ function voiceError(error) {
 
 // Both a legacy cockpit_action and a structured tool can arrive for one turn.
 // Only a user transcript starts a fresh turn that can run the same operation again.
-export function createDriveTools(tools, raceAction) {
+export function createDriveTools(tools, raceAction, signal) {
   const calls = new Map();
   let transcript = "";
   let eventId;
@@ -34,7 +49,7 @@ export function createDriveTools(tools, raceAction) {
     if (calls.has(name)) return calls.get(name);
     const operation = (async () => {
       try {
-        const result = await tools[name](params);
+        const result = await tools[name](params, { signal });
         if (name === "navigate_to") hasRoute = result?.ok === true;
         if (typeof result?.message !== "string") {
           return JSON.stringify({ ok: false, message: "The provider did not confirm the result. Please try again." });
@@ -74,9 +89,14 @@ export function createDriveTools(tools, raceAction) {
   };
 }
 
-export function createVoice({ tools, onState, onTranscript, onRaceResult }) {
+export function createVoice({ tools, onState, onTranscript, onRaceResult, replay }, connect) {
   const raceAction = createRaceReplay(onRaceResult);
   let active = null;
+
+  function release(attempt) {
+    active = null;
+    attempt.controller.abort();
+  }
 
   async function start() {
     if (active) return;
@@ -84,15 +104,29 @@ export function createVoice({ tools, onState, onTranscript, onRaceResult }) {
       onState("error", "Open Glovebox on localhost or HTTPS to use the microphone.");
       return;
     }
-    const attempt = { session: null };
+    const attempt = { session: null, controller: new AbortController() };
     active = attempt;
-    const handlers = createDriveTools(tools, raceAction);
+    const handlers = replay
+      ? { clientTools: { cockpit_action: replay.run } }
+      : createDriveTools(tools, raceAction, attempt.controller.signal);
+    const ended = JSON.stringify({ ok: false, message: "This radio session has ended." });
+    const clientTools = Object.fromEntries(Object.entries(handlers.clientTools).map(([name, run]) => [
+      name,
+      async (params) => {
+        if (active !== attempt) return ended;
+        const result = await run(params);
+        return active === attempt ? result : ended;
+      },
+    ]));
     onState("connecting", "Allow your microphone when the browser asks.");
     try {
-      const session = await Conversation.startSession({
-        agentId,
+      const startSession = connect ?? (await loadSdk()).Conversation.startSession;
+      if (active !== attempt) return;
+      const session = await startSession({
+        agentId: replay?.agentId ?? agentId,
         connectionType: "websocket",
-        clientTools: handlers.clientTools,
+        stripAudioTags: true,
+        clientTools,
         onConnect() {
           if (active === attempt) onState("listening");
         },
@@ -101,18 +135,18 @@ export function createVoice({ tools, onState, onTranscript, onRaceResult }) {
         },
         onMessage({ role, message, event_id }) {
           if (active !== attempt) return;
-          if (role === "user") handlers.beginTurn(message, event_id);
+          if (role === "user") handlers.beginTurn?.(message, event_id);
           onTranscript?.(role, message);
         },
         onDisconnect(details) {
           if (active !== attempt) return;
-          active = null;
+          release(attempt);
           if (details.reason === "error") onState("error", voiceError(details.message));
           else onState("idle");
         },
         onError(message, context) {
           if (active !== attempt || context?.clientToolName) return;
-          active = null;
+          release(attempt);
           onState("error", voiceError(message));
           attempt.session?.endSession().catch(() => {});
         },
@@ -122,10 +156,10 @@ export function createVoice({ tools, onState, onTranscript, onRaceResult }) {
         return;
       }
       attempt.session = session;
-      session.sendContextualUpdate(driveContext);
+      if (!replay) session.sendContextualUpdate(driveContext);
     } catch (error) {
       if (active !== attempt) return;
-      active = null;
+      release(attempt);
       onState("error", voiceError(error));
       await attempt.session?.endSession().catch(() => {});
     }
@@ -134,7 +168,7 @@ export function createVoice({ tools, onState, onTranscript, onRaceResult }) {
   async function stop() {
     const previous = active;
     if (!previous) return;
-    active = null;
+    release(previous);
     onState("idle");
     await previous.session?.endSession().catch(() => {});
   }

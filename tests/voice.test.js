@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createDriveTools } from "../src/drive/voice.js";
+import { createDriveTools, createVoice } from "../src/drive/voice.js";
 import { createRaceReplay, lapSeconds } from "../src/drive/race.js";
 
 test("a legacy and a structured music tool for one utterance start playback once", async () => {
@@ -46,6 +46,38 @@ test("unconfirmed provider actions return an explicit failed result to the voice
     assert.equal(result.ok, false);
     assert.ok(result.message);
   }
+});
+
+test("ending a radio session aborts pending work and prevents queued tools from starting", async (t) => {
+  Object.defineProperty(globalThis, "isSecureContext", { configurable: true, value: true });
+  Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: { getUserMedia() {} } });
+  t.after(() => {
+    delete globalThis.isSecureContext;
+    delete navigator.mediaDevices;
+  });
+  let options;
+  let finish;
+  let calls = 0;
+  let signal;
+  const voice = createVoice({
+    onState() {},
+    tools: { play_track: (_, context) => {
+      calls++;
+      signal = context.signal;
+      return new Promise((resolve) => { finish = resolve; });
+    } },
+  }, async (config) => {
+    options = config;
+    return { sendContextualUpdate() {}, async endSession() {} };
+  });
+  await voice.start();
+  const late = options.clientTools.play_track({ title: "Song", artist: "Artist" });
+  await voice.stop();
+  assert.equal(signal.aborted, true);
+  finish({ ok: true, message: "Previous session" });
+  assert.equal(JSON.parse(await late).ok, false);
+  assert.equal(JSON.parse(await options.clientTools.play_track({ title: "Song", artist: "Artist" })).ok, false);
+  assert.equal(calls, 1);
 });
 
 test("the race engineer uses the recorded lap clock and the original turn-four comparison", () => {
