@@ -93,10 +93,11 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .hero-copy { min-width: 0; width: min(57%, 720px); padding-block: clamp(42px, 5.8vw, 96px); }
 .source-label, .command-kind, .sample-label { font-family: var(--mono); font-size: 12px; line-height: 1.4; font-weight: 480; }
 .source-label { color: var(--signal); margin-bottom: 17px; }
-.hero h1 { color: var(--paper); font: 640 clamp(67px, 7.3vw, 130px)/.98 Archivo, Geist, sans-serif; font-stretch: 94%; letter-spacing: -.063em; overflow-wrap: anywhere; text-wrap: balance; }
+.hero h1 { color: var(--paper); font: 640 clamp(67px, 7.3vw, 130px)/.98 Archivo, Geist, sans-serif; font-variation-settings: "wdth" 94; letter-spacing: -.063em; overflow-wrap: anywhere; text-wrap: balance; }
 .hero-detail { max-width: 410px; margin-top: 20px; color: #dfebe7; font-size: clamp(17px, 1.37vw, 22px); line-height: 1.48; text-wrap: pretty; }
 .hero-meta, .voice-message { max-width: 550px; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; color: #dfebe7; }
 .hero-meta:not(:empty) { margin-top: 10px; }
+body[data-result-kind="route"] #result-source { color: #fff; font: 400 14px/1.4 Geist, Arial, sans-serif; letter-spacing: normal; white-space: nowrap; }
 .voice-message:not(:empty) { margin-top: 14px; }
 .voice-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 20px; margin-top: 28px; }
 .talk-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 53px; padding: 0 23px; border: 1px solid transparent; background: var(--signal); color: #08251f; border-radius: 3px; font-size: 16px; font-weight: 650; transition: background-color 160ms, transform 120ms; }

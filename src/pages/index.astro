@@ -8,10 +8,12 @@ import CockpitShell from "../layouts/CockpitShell.astro";
     </div>
     <div class="frame hero-inner">
       <div class="hero-copy" id="drive-readout">
-        <p class="source-label" id="result-source">CarPlay cockpit concept</p>
-        <h1 id="result-title">Drive by voice.</h1>
-        <p class="hero-detail" id="result-detail">Ask your race engineer for music or directions, right here in your browser.</p>
-        <p class="hero-meta" id="result-meta"></p>
+        <div class="result-readout" aria-live="polite" aria-atomic="true">
+          <p class="source-label" id="result-source" translate="no">CarPlay cockpit concept</p>
+          <h1 id="result-title">Drive by voice.</h1>
+          <p class="hero-detail" id="result-detail">Ask your race engineer for music or directions, right here in your browser.</p>
+          <p class="hero-meta" id="result-meta"></p>
+        </div>
         <a class="maps-link" id="maps-link" hidden target="_blank" rel="noopener noreferrer">Open in Google Maps <svg aria-hidden="true"><use href="#gb-external"/></svg></a>
         <div class="voice-controls">
           <button class="talk-button" type="button" id="talk-button">
