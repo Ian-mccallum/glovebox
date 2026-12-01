@@ -39,6 +39,17 @@ test("next direction advances once per request and an explicit next corner stays
   assert.equal(advanced, 1);
 });
 
+test("an artist-only Taylor Swift request reaches the music player through the legacy voice tool", async () => {
+  const tools = createDriveTools({
+    play_track: async (track) => ({ ...track, ok: true, simulated: true, message: "Demo playback." }),
+  }, createRaceReplay());
+  tools.beginTurn("Play a Taylor Swift song.", 1);
+  const choice = JSON.parse(await tools.clientTools.cockpit_action({ action: "music" }));
+  assert.equal(choice.title, "Love Story");
+  assert.equal(choice.artist, "Taylor Swift");
+  assert.equal(choice.simulated, true);
+});
+
 test("unconfirmed provider actions return an explicit failed result to the voice agent", async () => {
   for (const handler of [async () => undefined, async () => { throw new Error("offline"); }]) {
     const tools = createDriveTools({ play_track: handler }, createRaceReplay());

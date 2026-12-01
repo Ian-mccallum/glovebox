@@ -4,7 +4,6 @@ import { createSpotify } from "./spotify.js";
 
 const byId = (id) => document.getElementById(id);
 const talk = byId("talk-button");
-const spotifyButton = byId("spotify-connect");
 const locationButton = byId("use-location");
 const message = byId("voice-message");
 const mapsLink = byId("maps-link");
@@ -23,6 +22,12 @@ function renderResult({ kind, source, title, detail, meta, mapsUrl }) {
   byId("result-title").textContent = title || "";
   byId("result-detail").textContent = detail || "";
   byId("result-meta").textContent = meta || "";
+  if (kind === "music") {
+    byId("music-title").textContent = title;
+    byId("music-artist").textContent = detail;
+    byId("music-mode").textContent = source === "Spotify" ? "Now playing" : source;
+    byId("music-track").hidden = false;
+  }
   mapsLink.hidden = !mapsUrl;
   if (mapsUrl) mapsLink.href = mapsUrl;
   else mapsLink.removeAttribute("href");
@@ -84,45 +89,4 @@ locationButton.addEventListener("click", async () => {
   }
 });
 
-const spotifyStatus = byId("spotify-status") || message;
-async function checkSpotify(keepFeedback = false) {
-  const status = await spotify.status();
-  const label = status.connected ? "Check Spotify" : "Connect Spotify";
-  const buttonText = spotifyButton.lastChild;
-  if (buttonText?.nodeType === Node.TEXT_NODE) buttonText.textContent = label;
-  else spotifyButton.textContent = label;
-  if (keepFeedback && !status.connected) return status;
-  if (status.message) spotifyStatus.textContent = status.message;
-  else if (!status.configured) spotifyStatus.textContent = "Presenter setup required.";
-  else spotifyStatus.textContent = "Connect your Premium playback device.";
-  return status;
-}
-
-spotifyButton.addEventListener("click", async () => {
-  spotifyButton.disabled = true;
-  try {
-    const status = await checkSpotify();
-    if (!status.connected) await spotify.connect();
-  } catch (error) {
-    spotifyStatus.textContent = error.message;
-  } finally {
-    spotifyButton.disabled = false;
-  }
-});
-
-const query = new URLSearchParams(location.search);
-const outcome = query.get("spotify");
-if (outcome) {
-  const feedback = {
-    connected: "Spotify connected.",
-    denied: "Spotify authorization canceled. Select Connect Spotify to try again.",
-    expired: "The Spotify connection expired. Select Connect Spotify to start again.",
-    failed: "Spotify could not complete the connection. Check the app setup and try again.",
-  };
-  spotifyStatus.textContent = feedback[outcome] || "";
-  query.delete("spotify");
-  const remaining = query.toString();
-  history.replaceState(null, "", location.pathname + (remaining ? "?" + remaining : "") + location.hash);
-}
-void checkSpotify(Boolean(outcome)).catch(() => {});
 window.addEventListener("pagehide", () => { void voice.stop(); });

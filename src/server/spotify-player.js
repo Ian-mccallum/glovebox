@@ -11,6 +11,17 @@ function cleanInput(value) {
   return value.trim();
 }
 
+function demoPlayback(input, artist) {
+  const swift = normalize(artist) === "taylor swift";
+  const supplied = cleanInput(input.title || (swift ? "Love Story" : ""));
+  const requested = normalize(supplied);
+  const generic = /^(?:(?:a|any|some|one) )?(?:taylor swift )?(?:song|track|music)$/.test(requested);
+  const pickLoveStory = swift && (generic || ["something", "taylor swift", "love story"].includes(requested));
+  const title = pickLoveStory ? "Love Story" : supplied;
+  const name = swift ? "Taylor Swift" : artist;
+  return { ok: true, simulated: true, title, artist: name, message: `Now playing ${title} by ${name} in the demo player.` };
+}
+
 export function findTrack(tracks, title, artist) {
   return tracks?.find(track => track && track.is_playable !== false
     && /^spotify:track:[A-Za-z0-9]+$/.test(track.uri)
@@ -68,9 +79,10 @@ export function createSpotifyPlayer({ sessions = spotifySessions, request = fetc
       }
     },
     async play(id, input, signal) {
-      const title = cleanInput(input?.title);
       const artist = cleanInput(input?.artist);
       const entry = sessions.get(id);
+      if (!entry?.access && input?.allowDemo === true) return demoPlayback(input, artist);
+      const title = cleanInput(input?.title);
       if (!entry?.access) throw new SpotifyError(401, "Select Connect Spotify in Drive and authorize the presenter’s Premium account.");
       if (entry.playing) throw new SpotifyError(409, "A Spotify request is already in progress.");
       entry.playing = true;

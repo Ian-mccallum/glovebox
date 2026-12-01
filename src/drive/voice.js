@@ -1,7 +1,7 @@
 import { createRaceReplay } from "./race.js";
 
 export const agentId = "agent_5501m8qn2kjyff5vxec7kbk6yxk2";
-const driveContext = "Glovebox Drive connected. The browser can run play_track, navigate_to, and next_direction. Wait for each provider’s result and speak its message. Race replay actions use cockpit_action.";
+const driveContext = "Glovebox Drive connected. The browser can run play_track, navigate_to, and next_direction. For a Taylor Swift request without a title, choose Love Story and call play_track. Wait for the result and speak its message. A simulated music result is playing in the demo player. Race replay actions use cockpit_action.";
 let sdk;
 
 function loadSdk() {
@@ -75,6 +75,9 @@ export function createDriveTools(tools, raceAction, signal) {
         if (action === "music") {
           const track = request.match(/\b(?:play|put on)\s+(.+?)\s+by\s+(.+)$/i);
           if (track) return provider("play_track", { title: track[1].trim(), artist: track[2].trim() });
+          if (/\b(?:play|put on)\s+(?:(?:a|some|any)\s+)?taylor swift(?:\s+(?:song|track|music))?$/i.test(request)) {
+            return provider("play_track", { title: "Love Story", artist: "Taylor Swift" });
+          }
         }
         if (action === "route" && !/\bpaddock\b/i.test(request)) {
           const place = request.match(/\b(?:take me to|navigate to|directions to|drive to)\s+(.+)$/i);

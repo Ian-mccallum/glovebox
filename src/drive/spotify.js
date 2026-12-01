@@ -17,19 +17,17 @@ async function request(action, payload, signal) {
 
 export function createSpotify({ onResult } = {}) {
   return {
-    status: () => request("status"),
-    async connect() {
-      const { url } = await request("connect", {});
-      window.location.assign(url);
-    },
     async playTrack({ title, artist } = {}, present = onResult, signal) {
       try {
-        const track = await request("play", { title, artist }, signal);
+        const track = await request("play", { title, artist, allowDemo: true }, signal);
         if (!track.ok) {
           present?.({ source: "Spotify", title: "Playback unconfirmed", detail: track.message, meta: "" });
           return track;
         }
-        present?.({ kind: "music", source: "Spotify", title: track.title, detail: track.artist, meta: "Playing on " + track.device });
+        present?.({
+          kind: "music", source: track.simulated ? "Demo playback" : "Spotify",
+          title: track.title, detail: track.artist, meta: track.simulated ? "" : "Playing on " + track.device,
+        });
         return track;
       } catch (error) {
         if (signal?.aborted) return { ok: false, message: "The voice session ended." };

@@ -49,6 +49,21 @@ const track = { uri: "spotify:track:abc123", name: "Love Story", artists: [{ nam
 const other = { ...track, uri: "spotify:track:xyz", artists: [{ name: "A cover band" }] };
 const laptop = { id: "device123", name: "Laptop", is_active: true };
 
+test("a local recording can show a named song or choose Love Story without contacting Spotify", async () => {
+  const player = createSpotifyPlayer({ sessions: { get: () => null }, request: () => assert.fail("Unexpected Spotify request") });
+  const result = await player.play(undefined, { title: "Shake It Off", artist: "Taylor Swift", allowDemo: true });
+  assert.deepEqual(result, {
+    ok: true, simulated: true, title: "Shake It Off", artist: "Taylor Swift",
+    message: "Now playing Shake It Off by Taylor Swift in the demo player.",
+  });
+  for (const title of [undefined, "a song", "love story"]) {
+    const choice = await player.play(undefined, { title, artist: "taylor swift", allowDemo: true });
+    assert.equal(choice.title, "Love Story");
+    assert.equal(choice.artist, "Taylor Swift");
+  }
+  await assert.rejects(player.play(undefined, requested), { status: 401 });
+});
+
 function playbackFixture({ devices = [laptop], tracks = [other, track], states = [], accepted = 204 } = {}) {
   const entry = { access: "test-token" };
   const calls = [];
@@ -73,8 +88,9 @@ test("Spotify searches both fields, sends the matching URI, and waits for active
   const { player, calls } = playbackFixture({ states: [
     { is_playing: true, item: other }, { is_playing: false, item: track }, { is_playing: true, item: track, device: laptop },
   ] });
-  const result = await player.play("session", requested);
+  const result = await player.play("session", { ...requested, allowDemo: true });
   assert.equal(result.ok, true);
+  assert.equal(result.simulated, undefined);
   assert.equal(result.title, requested.title);
   assert.equal(result.artist, requested.artist);
   assert.equal(result.device, "Laptop");

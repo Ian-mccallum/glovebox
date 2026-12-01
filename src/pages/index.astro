@@ -55,13 +55,9 @@ import "../night-signal.css";
       </div>
 
       <article class="ns-side ns-spotify" data-panel="music">
-        <div class="ns-kind"><svg aria-hidden="true"><use href="#gb-track"/></svg>Spotify</div>
+        <div class="ns-kind"><svg aria-hidden="true"><use href="#gb-track"/></svg>Spotify <span id="music-mode" class="ns-note"></span></div>
         <div class="ns-eq" aria-hidden="true">{Array.from({ length: 24 }, () => <i />)}</div>
-        <p class="ns-say">“Play Love Story by Taylor Swift.”</p>
-        <div class="ns-foot">
-          <button class="ns-chip" type="button" id="spotify-connect"><svg aria-hidden="true"><use href="#gb-connect"/></svg>Connect Spotify</button>
-          <span id="spotify-status" class="ns-note" role="status"></span>
-        </div>
+        <p id="music-track" class="ns-say" hidden><strong id="music-title"></strong><span id="music-artist"></span></p>
       </article>
     </div>
   </section>
