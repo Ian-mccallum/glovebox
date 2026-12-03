@@ -1,0 +1,45 @@
+---
+import CockpitShell from "../layouts/CockpitShell.astro";
+---
+<CockpitShell active="Classic" description="Glovebox Classic is a retrofit hardware concept for the cars you want to keep driving.">
+  <section class="hero hardware-hero" aria-labelledby="classic-title">
+    <div class="hero-picture">
+      <img src="/assets/classic-coupe.webp" width="1536" height="1024" alt="A cherry-red vintage Japanese sports coupe beneath flowering cherry trees." fetchpriority="high" />
+    </div>
+    <div class="frame hero-inner"><div class="hero-copy">
+      <p class="source-label">Retrofit hardware concept</p>
+      <h1 id="classic-title">Classic</h1>
+      <p class="hero-detail">A voice assistant for the car you kept. The original dashboard stays in place.</p>
+      <a class="section-link" href="#installation">Explore the retrofit <svg aria-hidden="true"><use href="#gb-down"/></svg></a>
+    </div></div>
+  </section>
+  <section class="hardware-details frame" id="installation" aria-labelledby="install-title">
+    <article class="hardware-story">
+      <h2 id="install-title">Under the dashboard</h2>
+      <p>A compact module tucks above the driver’s footwell. A cabin microphone captures your voice and the car’s audio system carries the reply.</p>
+      <figure class="installation-drawing">
+        <svg viewBox="0 0 440 116" role="img" aria-label="Side view showing the retrofit module mounted beneath the dashboard above the driver's pedals.">
+          <g class="drawing-outline" fill="none" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M9 91h135l13-9 8-35-13-27-51-9H12m0 14h85l8 10 38 6M14 58h83l18 10h29M191 17l-23 19-9 11m18-13 22-17m-5-8 16 17m-8 0-14-16m-5 54 14 17m-21-9 10 12m-25-12-6 15m30 2 17-9m-37 6 12 2"/>
+            <path d="M9 99h200m-67-54 10 20-7 16h-24V66l7-20z" opacity=".45"/>
+          </g>
+          <g class="drawing-callout" fill="none" stroke-linejoin="round">
+            <rect x="112" y="58" width="26" height="11" rx="2"/><path d="M114 72h23m2-8h87l18-24h30"/>
+            <circle cx="139" cy="64" r="2.5" fill="currentColor"/>
+          </g>
+          <text x="279" y="43" class="drawing-type">VOICE MODULE</text>
+        </svg>
+      </figure>
+    </article>
+    <article class="hardware-story">
+      <h2>Engine health</h2>
+      <p>A vehicle-specific interface could surface supported engine readings in conversation.</p>
+      <div class="sample-label">Sample readings</div>
+      <dl class="sample-stats">
+        <div><dt>Coolant</dt><dd>192<span>°F</span></dd></div>
+        <div><dt>Charging</dt><dd>14.2<span>V</span></dd></div>
+        <div><dt>Idle</dt><dd>850<span>rpm</span></dd></div>
+      </dl>
+    </article>
+  </section>
+</CockpitShell>

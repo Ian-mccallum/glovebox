@@ -1,0 +1,51 @@
+---
+import CockpitShell from "../layouts/CockpitShell.astro";
+import "../race/replay.css";
+---
+<CockpitShell active="Rally Sport" description="Rehearse a recorded Cinder Ridge lap with the Glovebox race engineer.">
+<div class="race-replay">
+  <div class="replay-main">
+    <div class="replay-tools">
+      <nav aria-label="Replay view"><button data-mode="sport" class="active">Circuit</button><button data-mode="road">Paddock</button><button data-mode="garage">Garage</button></nav>
+      <button id="setup" class="subtle setup">Voice setup</button>
+    </div>
+
+<section class="intro"><div><div class="eyebrow"><i></i><span id="edition">GLOVEBOX SPORT</span></div><h1 id="title">Pit wall<span>.</span></h1></div><div class="sim"><b></b> SIMULATED SESSION</div></section>
+<div class="dashboard">
+ <section class="panel display" aria-labelledby="display-name"><div class="panel-head"><span id="display-label">CIRCUIT MONITOR</span><span id="display-kicker">CLOSED COURSE</span></div>
+   <div class="scene" id="sport-scene"><div class="scene-title"><h2 id="display-name">Cinder Ridge</h2><span>Club circuit · Counterclockwise</span></div>
+   <svg class="map" viewBox="0 0 720 390" role="img" aria-label="Fictional Cinder Ridge circuit with three sectors and moving car">
+    <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#56766b" stroke-width=".6" opacity=".29"/></pattern><pattern id="flag" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#bfc8c0"/><path d="M0 0h4v4H0zM4 4h4v4H4z" fill="#27352f"/></pattern></defs>
+    <rect width="720" height="390" fill="url(#grid)"/><g id="contours" fill="none" stroke="#537167" opacity=".21" stroke-width=".8"></g>
+    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path id="track" d="M220 279 L350 273 Q372 272 381 252 L402 212 Q408 197 427 193 L547 168 Q590 159 580 132 Q573 114 551 120 L495 134 Q470 140 454 122 L412 77 Q398 61 378 69 L304 99 Q286 106 284 124 L281 149 Q279 170 256 173 L196 181 Q171 184 158 207 L133 252 Q122 277 150 280 Z" stroke="#07100e" stroke-width="16"/>
+      <use href="#track" stroke="#c3cec9" stroke-width="6" id="base-track" style="stroke:inherit"/>
+      <path id="trace" stroke="#42e7bb" stroke-width="5.5"/><path id="sector-two" stroke="#f6ac70" stroke-width="5.5"/><path id="sector-three" stroke="#d8dfd8" stroke-width="5.5"/>
+    </g>
+    <rect x="218" y="267" width="8" height="24" fill="url(#flag)"/><g id="pins"></g>
+    <circle id="focus-ring" r="18" fill="none" stroke="#ffab6d" stroke-width="2" visibility="hidden"/><g id="car"><circle r="13" fill="#61f5ce" fill-opacity=".22"/><circle r="6.5" fill="#6dffda" stroke="#10291f" stroke-width="2"/></g>
+   </svg>
+   <div class="loss" id="loss" hidden></div><div class="legend"><span><b class="mint"></b>S1</span><span><b class="orange"></b>S2</span><span><b class="white"></b>S3</span></div></div>
+   <div class="alternate" id="road-scene" hidden><div class="scene-title"><h2>Paddock route</h2><span>Phone companion · Simulated route</span></div><svg viewBox="0 0 650 240" role="img" aria-label="Demo route from the workshop to the paddock"><g fill="none" stroke="#33453d" stroke-width="8"><path d="M0 70h220l65 105h365M55 0l145 240M215 0l140 240M395 0l-75 240M0 190l650-85M510 0v240M0 30h650"/></g><path id="route-line" d="M105 117l100-13 49 79 103-15 19-55 134-17V54" fill="none" stroke="#48ebbd" stroke-width="7" stroke-linecap="round"/><g fill="#48ebbd" stroke="#0b1310" stroke-width="4"><circle cx="105" cy="117" r="9"/><circle cx="510" cy="54" r="9"/></g><g font-size="19" font-family="Arial" fill="#e2eae5"><text x="57" y="150">Workshop</text><text x="520" y="55">Paddock</text></g></svg><div class="mode-detail" id="road-detail">Choose the paddock route to preview navigation.</div></div>
+   <div class="alternate" id="garage-scene" hidden><div class="scene-title"><h2>Engine health</h2><span>Retrofit module · Sample OBD-II snapshot</span></div><div class="gauges"><div><strong>91°</strong><span>Coolant / °C</span></div><div><strong>13.9</strong><span>Battery / V</span></div><div><strong>850</strong><span>Idle / RPM</span></div></div><div class="mode-detail">Stored diagnostic codes <b>0</b></div></div>
+   <div class="transport"><div><div class="eyebrow muted" id="transport-label">LAP CLOCK</div><strong class="clock" id="clock">00:00.00</strong></div><div class="transport-actions"><button class="icon" id="reset" aria-label="Reset replay" title="Reset replay">↺</button><button class="primary" id="play">▶ &nbsp; Start lap</button></div></div>
+ </section>
+ <aside><section class="panel tele"><div class="panel-head"><span>TELEMETRY</span><span class="live-tag" id="state-tag">STANDBY</span></div><div class="speed"><strong id="speed">0</strong><span>km/h</span><div class="gear"><span>GEAR</span><b id="gear">N</b></div></div><div class="rpm-bars" id="rpm-bars" aria-hidden="true"></div><div class="rev"><span>ENGINE SPEED</span><b id="rpm">850 RPM</b></div></section>
+ <section class="panel radio"><div class="panel-head"><span>PIT RADIO</span><button class="sound" id="sound" aria-pressed="true">Sound on</button></div><div class="radio-body"><div class="radio-label"><svg class="wave" viewBox="0 0 32 24" aria-hidden="true"><use href="#gb-mark"/></svg><span id="channel">Race engineer</span></div><p id="radio-text" role="status">Radio check. Ready for your lap.</p><small id="voice-status">Browser voice · rehearsal</small></div></section></aside>
+</div>
+<section class="commands"><div class="commands-head"><h2>Radio commands</h2><button class="talk" id="talk"><svg width="15" height="18" viewBox="0 0 16 20" aria-hidden="true"><rect x="5" y="1" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 9q0 7 6 7t6-7M8 16v3m-3 0h6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="talk-label">Talk to Glovebox</span></button></div><div class="chips" id="chips"></div></section>
+<div class="footer"><span><i></i> CINDER RIDGE MOTORSPORT</span><span>Glovebox cockpit simulator</span></div>
+</div>
+<dialog id="settings"><form method="dialog" class="dialog-head"><h2>Voice setup</h2><button class="icon" aria-label="Close">×</button></form>
+ <p>Talk to the ElevenLabs race engineer to control this replay or ask about a corner.</p>
+ <label for="agent">Public agent ID</label><input id="agent" placeholder="agent_…" autocomplete="off"><button id="save-agent" class="primary">Save agent</button>
+ <label for="pack">Radio pack</label><input type="file" id="pack" accept=".json,application/json"><small id="pack-state">Optional · import a Glovebox radio pack</small>
+ <p id="settings-message" role="status"></p>
+
+</dialog>
+
+</div>
+</CockpitShell>
+<script>
+  import "../race/replay.js";
+</script>
